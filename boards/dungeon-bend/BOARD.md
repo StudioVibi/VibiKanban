@@ -72,7 +72,7 @@ _aninhadas no pai: **DB-67** (em DB-62), **DB-69** (em DB-8), **DB-70** (em DB-8
 - **DB-97** Sistema de quest: UI e escopo — @isabellaherman `Game design` `ui`
 - **DB-99** Explorar possibilidades de shader de outline — @isabellaherman
 - **DB-2** Finalizar UI do novo sistema de embaralhamento embaralhamento — @isabellaherman `Game design` `ui` · 0/4
-- **DB-100** Prototipar novos — @isabellaherman
+- **DB-100** Prototipar novos items e personagens — @isabellaherman
 
 ## Fazendo · 11
 
