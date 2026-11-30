@@ -47,5 +47,5 @@ _vazio_
 
 - ✓ **GE-7** kanban: criar mais um espaço para tarefas — @Ostrowskii @isabellaherman
 - ✓ **GE-8** kangan: bug de modal e de lista — @Ostrowskii
-- **GE-2** Unblock Vibi Mercury account — @isabellaherman
+- ✓ **GE-2** Unblock Vibi Mercury account — @isabellaherman
 - ✓ **GE-1** simulando art 3d com gaussian splats — @Ostrowskii
