@@ -133,12 +133,13 @@ function cardHtml(c) {
   // Card de gente em que a IA entrou continua de gente: só a foto dela é a de IA.
   const ai = K.aiCard(MEMBERS, c), aiTag = ai ? `<span class="tag tag--accent" title="Criado por ${esc(MEMBERS[c.by].name)} (IA)">${ICON("wand-sparkles")}</span>` : "";
   // Uma subtask diz de que cartão ela é, ao lado do número dela (a tag neutra da lib, discreta).
-  // Milestone (kind: milestone): o losango roxo da lib (.card__milestone), a primeira coisa da linha de cima, antes do número e das tags.
+  // Milestone (kind: milestone): a linha roxa no topo do cartão (data-kind="milestone" da lib) e o losango roxo (.card__milestone),
+  // a primeira coisa da linha de cima, antes do número e das tags.
   const ms = K.isMilestone(c), msTag = ms ? MS_ICON : "";
   const up = K.parentOf(cards, c.id), upTag = up ? `<span class="tag tag--mono" title="Subtask de ${up.id}">↳ ${up.id}</span>` : "";
   const foot = count || who || tagFoot ? `<div class="card__foot">${count}${CARD.footOrder === "who_tag" ? who + tagFoot : tagFoot + who}</div>` : "";
   const moves = BOARD.lanes.filter((l) => l.id !== c.lane && K.canMove(BOARD, c.lane, l.id)).map((l) => `<button class="menu__item" role="menuitem" data-move="${l.id}"><svg class="icon icon--sm"><use href="#i-arrow-right"/></svg><span>Mover para ${esc(l.name)}</span></button>`).join("");
-  return `<article class="card${c.done ? " is-done" : ""}"${ai ? ' data-tone="accent"' : ""} data-id="${c.id}" tabindex="0" aria-label="${esc(c.id + ": " + c.title)}">
+  return `<article class="card${c.done ? " is-done" : ""}"${ai ? ' data-tone="accent"' : ""}${ms ? ' data-kind="milestone"' : ""} data-id="${c.id}" tabindex="0" aria-label="${esc(c.id + ": " + c.title)}">
     <div class="card__head">
       <span class="card__lead">${msTag}${S.id ? `<span class="tag tag--mono">${c.id}</span>` : ""}${upTag}${aiTag}${lock}${tagTop}</span>
       ${S.menu ? `<div class="dropdown">
