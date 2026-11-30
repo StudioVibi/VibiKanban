@@ -6,7 +6,7 @@ tags: Game design, ui
 order: 1.25
 ---
 
-# Dar continuidade no sistema de embaralhamento
+# Finalizar UI de embaralhamento
 
 https://claude.ai/artifact/QfxWwKpTtiDaa4BQ5SpsEo
 
