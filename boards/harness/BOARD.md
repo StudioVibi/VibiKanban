@@ -32,7 +32,7 @@ _vazio_
 - **HN-13** Idealizar game jam na plataforma Vibi Click — @isabellaherman
 - **HN-15** git: Local version history (VIP) — @Ostrowskii
 - **HN-18** Icone para Harness — @diegosanches-art
-- **HN-19** Icone do Infini chat — @diegosanches-art
+- **HN-19** Icone do chat infinito — @diegosanches-art
 
 ## Fazendo · 3
 
