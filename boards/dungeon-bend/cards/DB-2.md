@@ -1,9 +1,9 @@
 ---
 id: DB-2
-lane: doing
+lane: ready
 who: isabellaherman
 tags: Game design, ui
-order: 1.25
+order: 3
 ---
 
 # Finalizar UI do novo sistema de embaralhamento embaralhamento

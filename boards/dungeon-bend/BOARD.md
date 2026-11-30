@@ -6,8 +6,8 @@
 flowchart TD
   brainstorm["Brainstorm · 0"] --> refinamentos["Refinamentos · 2"]
   refinamentos --> backlog["Backlog · 47"]
-  backlog --> ready["Objetivo da sprint · 2"]
-  ready --> doing["Fazendo · 12"]
+  backlog --> ready["Objetivo da sprint · 3"]
+  ready --> doing["Fazendo · 11"]
   doing --> review["Revisão · 5"]
   review --> done["Feito · 23"]
   review -->|ajustes| doing
@@ -67,12 +67,13 @@ _vazio_
 - **DB-98** Animação de entrada do Magic Shield — @diegosanches-art `Art`
 _aninhadas no pai: **DB-67** (em DB-62), **DB-69** (em DB-8), **DB-70** (em DB-8), **DB-71** (em DB-62), **DB-72** (em DB-8), **DB-73** (em DB-8), **DB-76** (em DB-8), **DB-92** (em DB-89), **DB-93** (em DB-89), **DB-94** (em DB-89), **DB-95** (em DB-89)_
 
-## Objetivo da sprint · 2
+## Objetivo da sprint · 3
 
 - **DB-97** Sistema de quest: UI e escopo — @isabellaherman `Game design` `ui`
 - **DB-99** Explorar possibilidades de shader de outline — @isabellaherman
+- **DB-2** Finalizar UI do novo sistema de embaralhamento embaralhamento — @isabellaherman `Game design` `ui` · 0/4
 
-## Fazendo · 12
+## Fazendo · 11
 
 - **DB-89** Nova animação de ultimate — @diegosanches-art `Art` · 0/6
   - **DB-90** Animação do raio de fundo · Fazendo
@@ -81,7 +82,6 @@ _aninhadas no pai: **DB-67** (em DB-62), **DB-69** (em DB-8), **DB-70** (em DB-8
   - **DB-93** Ilustração da Katarina com arma `Art` · Backlog
   - **DB-94** Ilustração do Bend Heal `Art` · Backlog
   - **DB-95** Ilustração do Bend Burst `Art` · Backlog
-- **DB-2** Finalizar UI do novo sistema de embaralhamento embaralhamento — @isabellaherman `Game design` `ui` · 0/4
 - **DB-23** Multiplayer mode: weekend duels — @isabellaherman @Ostrowskii `development` `ui` · 4/10 · espera DB-28
 - **DB-29** Dungeon Pocket — objetivos macro do port — @mete-marcha `Production` · 4/16 · IA
   - ✓ **DB-30** Mapeamento do DungeonBend para port 1:1 — @mete-marcha `Production` · 3/3 · Feito · IA
