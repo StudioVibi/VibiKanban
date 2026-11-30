@@ -6,5 +6,5 @@
 |---|---|---|---|
 | [Dungeon Bend](boards/dungeon-bend/BOARD.md) | DB | 64 | @Leon-nis @isabellaherman @Ostrowskii @mete-marcha @diegosanches-art @ilymeiib @oootavio |
 | [Geral](boards/geral/BOARD.md) | GE | 5 | @isabellaherman @Ostrowskii |
-| [Harness](boards/harness/BOARD.md) | HN | 11 | @isabellaherman @Ostrowskii @diegosanches-art @ilymeiib @Leon-nis |
+| [Harness](boards/harness/BOARD.md) | HN | 12 | @isabellaherman @Ostrowskii @diegosanches-art @ilymeiib @Leon-nis |
 | [Morrow Days](boards/morrow-days/BOARD.md) | MD | 2 | @ilymeiib @isabellaherman |

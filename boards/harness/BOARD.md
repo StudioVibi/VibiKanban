@@ -5,7 +5,7 @@
 ```mermaid
 flowchart TD
   brainstorm["Brainstorm · 1"] --> refinamentos["Refinamentos · 0"]
-  refinamentos --> backlog["Backlog · 7"]
+  refinamentos --> backlog["Backlog · 8"]
   backlog --> doing["Fazendo · 3"]
   doing --> review["Revisão · 0"]
   review --> done["Feito · 5"]
@@ -23,7 +23,7 @@ flowchart TD
 
 _vazio_
 
-## Backlog · 7
+## Backlog · 8
 
 - **HN-4** Corrigir o problema de multiplos chats — @isabellaherman
 - **HN-5** botão open project in a new tab — @isabellaherman `ui` `bend`
@@ -32,6 +32,7 @@ _vazio_
 - **HN-13** Idealizar game jam na plataforma Vibi Click — @isabellaherman
 - **HN-15** git: Local version history (VIP) — @Ostrowskii
 - **HN-18** Icone para Harness — @diegosanches-art
+- **HN-19** Icone do Infini chat — @diegosanches-art
 
 ## Fazendo · 3
 
