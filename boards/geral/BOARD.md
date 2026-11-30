@@ -34,7 +34,7 @@ _vazio_
 ## Objetivo da sprint · 2
 
 - **GE-9** Encontrar uma forma efetiva do harness criar uma lei — @Leon-nis @Ostrowskii
-- **GE-10** Leis do bend não funciona/o editor não ta aplicando elas — @isabellaherman
+- **GE-10** Leis do bend não funciona/o editor não ta aplicando elas — @Ostrowskii
 
 ## Fazendo · 0
 
