@@ -28,7 +28,7 @@ _vazio_
 
 - **DB-5** Implementar sistema de logue e ganhe — @Ostrowskii @isabellaherman `ui` · 0/7 · espera DB-22
 - **DB-24** DB lista de amigos — @Ostrowskii @isabellaherman
-- **DB-28** Arte para o evento de fim de semana
+- **DB-28** Arte para o evento de fim de semana `Art`
 - **DB-22** art do log e ganhe `Art`
 - **DB-3** Sistema de composição de deck — @isabellaherman `Game design`
 - **DB-4** Modo de jogo: evento — @isabellaherman @Leon-nis
