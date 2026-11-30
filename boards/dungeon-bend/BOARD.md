@@ -5,8 +5,8 @@
 ```mermaid
 flowchart TD
   brainstorm["Brainstorm · 0"] --> refinamentos["Refinamentos · 2"]
-  refinamentos --> backlog["Backlog · 49"]
-  backlog --> ready["Objetivo da sprint · 4"]
+  refinamentos --> backlog["Backlog · 50"]
+  backlog --> ready["Objetivo da sprint · 3"]
   ready --> doing["Fazendo · 10"]
   doing --> review["Revisão · 5"]
   review --> done["Feito · 23"]
@@ -25,9 +25,10 @@ _vazio_
 - **DB-46** bug visual: aviso de att pisca — @Ostrowskii
 - **DB-47** qual booster estamos? — @Ostrowskii
 
-## Backlog · 49
+## Backlog · 50
 
 - **DB-5** Implementar sistema de logue e ganhe — @Ostrowskii @isabellaherman `ui` · 0/7 · espera DB-22
+- **DB-97** Sistema de quest: UI e escopo — @isabellaherman `Game design` `ui`
 - **DB-24** DB lista de amigos — @Ostrowskii @isabellaherman
 - **DB-28** Arte para o evento de fim de semana `Art`
 - **DB-22** art do log e ganhe `Art`
@@ -69,9 +70,8 @@ _vazio_
 - **DB-101** Sistema de inputs — @isabellaherman
 _aninhadas no pai: **DB-67** (em DB-62), **DB-69** (em DB-8), **DB-70** (em DB-8), **DB-71** (em DB-62), **DB-72** (em DB-8), **DB-73** (em DB-8), **DB-76** (em DB-8), **DB-92** (em DB-89), **DB-93** (em DB-89), **DB-94** (em DB-89), **DB-95** (em DB-89)_
 
-## Objetivo da sprint · 4
+## Objetivo da sprint · 3
 
-- **DB-97** Sistema de quest: UI e escopo — @isabellaherman `Game design` `ui`
 - **DB-2** Finalizar UI do novo sistema de embaralhamento embaralhamento — @isabellaherman `Game design` `ui` · 0/4
 - **DB-99** Explorar possibilidades de shader de outline — @isabellaherman
 - **DB-100** Prototipar novos items e personagens — @isabellaherman
