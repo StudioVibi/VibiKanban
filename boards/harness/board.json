@@ -20,6 +20,11 @@
       "color": ""
     },
     {
+      "id": "ready",
+      "name": "Pronto pra fazer",
+      "color": ""
+    },
+    {
       "id": "doing",
       "name": "Fazendo",
       "color": "blue",
@@ -48,6 +53,10 @@
     ],
     [
       "backlog",
+      "ready"
+    ],
+    [
+      "ready",
       "doing"
     ],
     [

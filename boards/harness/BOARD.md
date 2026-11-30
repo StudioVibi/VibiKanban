@@ -6,7 +6,8 @@
 flowchart TD
   brainstorm["Brainstorm · 1"] --> refinamentos["Refinamentos · 0"]
   refinamentos --> backlog["Backlog · 8"]
-  backlog --> doing["Fazendo · 3"]
+  backlog --> ready["Pronto pra fazer · 0"]
+  ready --> doing["Fazendo · 3"]
   doing --> review["Revisão · 0"]
   review --> done["Feito · 5"]
   review -->|ajustes| doing
@@ -33,6 +34,10 @@ _vazio_
 - **HN-15** git: Local version history (VIP) — @Ostrowskii
 - **HN-18** Icone para Harness — @diegosanches-art
 - **HN-19** Icone do UniiChat — @diegosanches-art
+
+## Pronto pra fazer · 0
+
+_vazio_
 
 ## Fazendo · 3
 

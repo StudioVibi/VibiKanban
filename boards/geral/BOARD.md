@@ -6,7 +6,8 @@
 flowchart TD
   brainstorm["Brainstorm · 0"] --> refinamentos["Refinamentos · 0"]
   refinamentos --> backlog["Backlog · 4"]
-  backlog --> doing["Fazendo · 1"]
+  backlog --> ready["Pronto pra fazer · 0"]
+  ready --> doing["Fazendo · 1"]
   doing --> review["Revisão · 0"]
   review --> done["Feito · 3"]
   review -->|ajustes| doing
@@ -29,6 +30,10 @@ _vazio_
 - **GE-4** Subtask: Formato de Link ou Lista — @isabellaherman
 - **GE-5** Filtro de Task — @isabellaherman
 - **GE-6** Criar Kanban e organizar estrutura — @isabellaherman
+
+## Pronto pra fazer · 0
+
+_vazio_
 
 ## Fazendo · 1
 

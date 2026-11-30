@@ -135,7 +135,7 @@ function cardHtml(c) {
   // Uma subtask diz de que cartão ela é, ao lado do número dela (a tag neutra da lib, discreta).
   const up = K.parentOf(cards, c.id), upTag = up ? `<span class="tag tag--mono" title="Subtask de ${up.id}">↳ ${up.id}</span>` : "";
   const foot = count || who || tagFoot ? `<div class="card__foot">${count}${CARD.footOrder === "who_tag" ? who + tagFoot : tagFoot + who}</div>` : "";
-  const moves = BOARD.lanes.filter((l) => l.id !== c.lane).map((l) => `<button class="menu__item" role="menuitem" data-move="${l.id}"><svg class="icon icon--sm"><use href="#i-arrow-right"/></svg><span>Mover para ${esc(l.name)}</span></button>`).join("");
+  const moves = BOARD.lanes.filter((l) => l.id !== c.lane && K.canMove(BOARD, c.lane, l.id)).map((l) => `<button class="menu__item" role="menuitem" data-move="${l.id}"><svg class="icon icon--sm"><use href="#i-arrow-right"/></svg><span>Mover para ${esc(l.name)}</span></button>`).join("");
   return `<article class="card${c.done ? " is-done" : ""}"${ai ? ' data-tone="accent"' : ""} data-id="${c.id}" tabindex="0" aria-label="${esc(c.id + ": " + c.title)}">
     <div class="card__head">
       <span class="card__lead">${S.id ? `<span class="tag tag--mono">${c.id}</span>` : ""}${upTag}${aiTag}${lock}${tagTop}</span>
@@ -148,12 +148,22 @@ function cardHtml(c) {
     ${foot}
   </article>`;
 }
-const laneHtml = (l, tab = "") => `
+// O Backlog fica fechado nos quadros que têm a coluna Pronto pra fazer: os cartões dele não aparecem (a contagem sim) e um
+// botão no pé da coluna abre e fecha. Aberto ou fechado fica lembrado neste navegador. O que está pronto fica à mostra na coluna ao lado.
+const FOLD_KEY = "vk-backlog-open";
+let foldOpen = (() => { try { return localStorage.getItem(FOLD_KEY) === "1"; } catch { return false; } })();
+const folds = (id) => id === K.BACKLOG_LANE && K.hasReady(BOARD);
+const setFold = (open) => { foldOpen = open; try { localStorage.setItem(FOLD_KEY, open ? "1" : "0"); } catch {} };
+function laneHtml(l, tab = "") {
+  const xs = inLane(l.id), fold = folds(l.id), shut = fold && !foldOpen;
+  const toggle = fold && xs.length ? `<div class="lane__add"><button class="btn btn--plain btn--neutral btn--sm" data-fold aria-expanded="${foldOpen}">${ICON(foldOpen ? "eye-off" : "eye")}${foldOpen ? `Fechar o ${esc(l.name)}` : `Abrir ${xs.length} ${xs.length === 1 ? "cartão" : "cartões"}`}</button></div>` : "";
+  return `
     <section class="lane" data-lane="${l.id}" aria-label="${esc(l.name)}">${tab}
-      <header class="lane__head"><h2 class="group-title">${esc(l.name)}</h2><span class="tag">${inLane(l.id).length}</span></header>
-      <div class="lane__cards">${inLane(l.id).map(cardHtml).join("")}</div>
+      <header class="lane__head"><h2 class="group-title">${esc(l.name)}</h2><span class="tag">${xs.length}</span></header>
+      <div class="lane__cards">${shut ? "" : xs.map(cardHtml).join("")}</div>${toggle}
       <div class="lane__add"><button class="btn btn--plain btn--neutral btn--sm" data-add><svg class="icon icon--sm"><use href="#i-plus"/></svg>Adicionar cartão</button></div>
     </section>`;
+}
 // As colunas guardadas (Brainstorm, Refinamentos) ficam à esquerda do Backlog, escondidas; um botãozinho com uma seta, na margem esquerda do quadro, mostra e esconde.
 // A seta abre e fecha; aberto ou fechado fica lembrado neste navegador. Aberta, elas são colunas como as outras (arrastar, adicionar).
 const SHELF_KEY = "vk-shelf-open";
@@ -352,6 +362,14 @@ $("#wl-side").addEventListener("pointerleave", () => wheel?.focus(null, "hover")
 
 function move(id, lane, before = null) {
   const c = cards.find((x) => x.id === id); if (!c || before === id) return render();
+  // Do Backlog direto pra Fazendo (ou depois) não vai: o cartão volta pro lugar dele, com o mesmo movimento do concluir.
+  if (!K.canMove(BOARD, c.lane, lane)) {
+    announce(K.gateSays(BOARD));
+    const el = board.querySelector(`.card[data-id="${id}"]`), list = board.querySelector(`.lane[data-lane="${c.lane}"] .lane__cards`);
+    if (!el || !list) return render();
+    const xs = inLane(c.lane), next = xs[xs.indexOf(c) + 1];
+    return moveCard(el, list, { before: next ? list.querySelector(`.card[data-id="${next.id}"]`) : null }).then(() => { if (!typing()) render(); });
+  }
   if (c.lane === lane) { const xs = inLane(lane); if ((xs[xs.indexOf(c) + 1]?.id ?? null) === (before ?? null)) return render(); }   // soltou onde estava
   act("move", { id, lane, before }, c.lane === lane ? `${id} reordenado` : `${id} movido para ${laneName(lane)}`);
 }
@@ -388,8 +406,14 @@ board.addEventListener("click", (e) => {
     try { localStorage.setItem(SHELF_KEY, shelfOpen ? "1" : "0"); } catch {}
     renderBoard(); return $("[data-shelf]", board)?.focus();
   }
+  if (e.target.closest("[data-fold]")) { setFold(!foldOpen); renderBoard(); return $("[data-fold]", board)?.focus(); }
   const add = e.target.closest("[data-add]");
-  if (add) return addCard(add.parentElement);
+  if (add) {
+    // Cartão novo no Backlog fechado: ele abre, pra o cartão aparecer onde foi criado.
+    const lane = add.closest(".lane").dataset.lane;
+    if (folds(lane) && !foldOpen && inLane(lane).length) { setFold(true); renderBoard(); return addCard($(`.lane[data-lane="${lane}"] [data-add]`, board).parentElement); }
+    return addCard(add.parentElement);
+  }
   const c = e.target.closest(".card");
   if (c && !e.target.closest(".dropdown, .card__mark")) openCard(c.dataset.id);
 });
@@ -528,7 +552,7 @@ function openCard(id) {
   dialogEl.setAttribute("aria-label", `${c.id}: ${c.title}`);
   dialogEl.innerHTML = `
     <header class="dialog__header"><span class="card-dialog__lead">${up ? `<button type="button" class="btn btn--ghost btn--sm mono" data-open-card="${up.id}" aria-label="Abrir ${up.id}: ${esc(up.title)}" title="${esc(up.title)}">${up.id}</button>${ICON("chevron-right")}` : ""}<span class="tag tag--mono">${c.id}</span>
-      ${choiceMenu("lane", "Coluna", BOARD.lanes.map((l) => choiceItem("lane", l.id, `<span>${esc(l.name)}</span>`)).join(""))}</span><div class="toolbar__spacer"></div>
+      ${choiceMenu("lane", "Coluna", BOARD.lanes.filter((l) => K.canMove(BOARD, c.lane, l.id)).map((l) => choiceItem("lane", l.id, `<span>${esc(l.name)}</span>`)).join(""))}</span><div class="toolbar__spacer"></div>
       <div class="dropdown"><button type="button" class="btn btn--ghost btn--sm btn--icon" aria-haspopup="menu" aria-expanded="false" aria-label="Ações de ${c.id}"><svg class="icon"><use href="#i-ellipsis"/></svg></button>
         <div class="menu menu--end" role="menu" hidden><button type="button" class="menu__item" role="menuitem" data-remove>${ICON("trash-2")}<span>Remover</span></button></div></div>
       <button type="button" class="btn btn--ghost btn--sm btn--icon" data-close aria-label="Fechar"><svg class="icon"><use href="#i-x"/></svg></button></header>
