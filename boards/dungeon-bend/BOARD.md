@@ -32,6 +32,7 @@ _vazio_
 - **DB-24** DB lista de amigos — @Ostrowskii @isabellaherman
 - **DB-28** Arte para o evento de fim de semana `Art`
 - **DB-22** art do log e ganhe `Art`
+- **DB-23** Multiplayer mode: weekend duels — @isabellaherman @Ostrowskii `development` `ui` · 4/10 · espera DB-28
 - **DB-3** Sistema de composição de deck — @isabellaherman `Game design`
 - **DB-4** Modo de jogo: evento — @isabellaherman @Leon-nis
 - **DB-6** Definir tasks pro time de arte — @isabellaherman
@@ -64,7 +65,6 @@ _vazio_
 - **DB-77** Meeting, Rewards Art feat/quests — @Leon-nis @isabellaherman `Game design`
 - **DB-87** 🚒 Socorro tasks — @Leon-nis · 0/1
   - **DB-88** SFX collected rewards, drop-gold2, weapon broken · Backlog
-- **DB-23** Multiplayer mode: weekend duels — @isabellaherman @Ostrowskii `development` `ui` · 4/10 · espera DB-28
 - **DB-98** Animação de entrada do Magic Shield — @diegosanches-art `Art`
 - **DB-101** Sistema de inputs — @isabellaherman
 _aninhadas no pai: **DB-67** (em DB-62), **DB-69** (em DB-8), **DB-70** (em DB-8), **DB-71** (em DB-62), **DB-72** (em DB-8), **DB-73** (em DB-8), **DB-76** (em DB-8), **DB-92** (em DB-89), **DB-93** (em DB-89), **DB-94** (em DB-89), **DB-95** (em DB-89)_
