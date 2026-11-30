@@ -6,7 +6,7 @@
 flowchart TD
   brainstorm["Brainstorm · 0"] --> refinamentos["Refinamentos · 2"]
   refinamentos --> backlog["Backlog · 46"]
-  backlog --> doing["Fazendo · 12"]
+  backlog --> doing["Fazendo · 13"]
   doing --> review["Revisão · 5"]
   review --> done["Feito · 23"]
   review -->|ajustes| doing
@@ -65,7 +65,7 @@ _vazio_
 - **DB-96** Leon coworking: tela de deck: UI redesign — @isabellaherman @Leon-nis
 _aninhadas no pai: **DB-67** (em DB-62), **DB-69** (em DB-8), **DB-70** (em DB-8), **DB-71** (em DB-62), **DB-72** (em DB-8), **DB-73** (em DB-8), **DB-76** (em DB-8), **DB-92** (em DB-89), **DB-93** (em DB-89), **DB-94** (em DB-89), **DB-95** (em DB-89)_
 
-## Fazendo · 12
+## Fazendo · 13
 
 - **DB-89** Nova animação de ultimate — @diegosanches-art `Art` · 0/6
   - **DB-90** Animação do raio de fundo · Fazendo
@@ -99,6 +99,7 @@ _aninhadas no pai: **DB-67** (em DB-62), **DB-69** (em DB-8), **DB-70** (em DB-8
   - **DB-67** Artifact: Patch notes & PR #138 rework-gold — @Leon-nis `Production` · Backlog
   - **DB-71** Testing: rework-gold — @Leon-nis `Testing` · Backlog
 - **DB-75** GDD: Progressao & Balanceamento — @Leon-nis `Pitch` `Production`
+- **DB-97** Sistema de quest: UI e escopo — @isabellaherman
 
 ## Revisão · 5
 
