@@ -14,11 +14,12 @@ const HELP = `vk: os quadros no terminal
                                      (sem quadro: o mesmo que vk boards)
   vk who <login>                     tudo de uma pessoa, em todos os quadros
   vk show <ID>                       um cartão inteiro (o prefixo do ID diz o quadro)
-  vk add "<título>" --board Q [--lane L] [--tags A,B] [--who W,X]
+  vk add "<título>" --board Q [--lane L] [--tags A,B] [--who W,X] [--milestone]
   vk add "<título>" --parent ID [--lane L] [--tags A,B] [--who W,X]
                                      uma subtask do cartão ID (um cartão inteiro: aparece na coluna dela e dentro dele)
   vk move <ID> <coluna> [--before ID]
-  vk edit <ID> [--title T] [--tags A,B] [--who W,X] [--lane L] [--blocked-by A,B]
+  vk edit <ID> [--title T] [--tags A,B] [--who W,X] [--lane L] [--blocked-by A,B] [--milestone | --no-milestone]
+                                     --milestone: o cartão vira um milestone (um marco do quadro); --no-milestone desfaz
                                      --blocked-by: os cartões que este espera (vazio "" tira todos)
   vk tick <ID> <n> [--off]           marca o item n do checklist do cartão (1 = o primeiro); --off desmarca
   vk item <ID> "<texto>" [--list L]  um item novo no checklist do cartão (no primeiro, ou na lista L, que nasce se não existir)
@@ -103,7 +104,7 @@ try {
       }
       const b = pickBoard(flags.board), me = whoami(root);
       const who = flags.who || me || die("não sei quem é você: use --who, VK_USER ou gh auth login");
-      const r = K.add(b.board, b.cards, { title: args.join(" "), lane: flags.lane, tags: flags.tags ?? flags.tag, who, by: me });
+      const r = K.add(b.board, b.cards, { title: args.join(" "), lane: flags.lane, tags: flags.tags ?? flags.tag, who, by: me, kind: flags.milestone ? K.MILESTONE : undefined });
       console.log(`${r.card.id} em ${b.board.name} · ${K.laneName(b.board, r.card.lane)}`);
       done(save(root, state, b.slug, { changed: [r.card], message: r.message, who, push: !!flags.push }));
       capWarn(b, me);
@@ -119,7 +120,7 @@ try {
     }
     case "edit": {
       const { b, c } = find(args[0]);
-      const r = K.update(b.board, b.cards, c.id, { title: flags.title, tags: flags.tags ?? flags.tag, who: flags.who, lane: flags.lane, blocked_by: flags["blocked-by"] === true ? "" : flags["blocked-by"] });
+      const r = K.update(b.board, b.cards, c.id, { title: flags.title, tags: flags.tags ?? flags.tag, who: flags.who, lane: flags.lane, blocked_by: flags["blocked-by"] === true ? "" : flags["blocked-by"], kind: flags.milestone ? K.MILESTONE : flags["no-milestone"] ? "" : undefined });
       if (!r.changed.length) { console.log("nada mudou"); break; }
       console.log(r.message.replace(/^board: /, ""));
       done(save(root, state, b.slug, { changed: [r.card], message: r.message, who: whoami(root), push: !!flags.push }));

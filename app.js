@@ -133,22 +133,24 @@ function cardHtml(c) {
   // Card de gente em que a IA entrou continua de gente: só a foto dela é a de IA.
   const ai = K.aiCard(MEMBERS, c), aiTag = ai ? `<span class="tag tag--accent" title="Criado por ${esc(MEMBERS[c.by].name)} (IA)">${ICON("wand-sparkles")}</span>` : "";
   // Uma subtask diz de que cartão ela é, ao lado do número dela (a tag neutra da lib, discreta).
+  // Milestone (kind: milestone): um losango só de contorno, no tom apagado da lib (.detail), ao lado do número.
+  const ms = K.isMilestone(c), msTag = ms ? MS_ICON : "";
   const up = K.parentOf(cards, c.id), upTag = up ? `<span class="tag tag--mono" title="Subtask de ${up.id}">↳ ${up.id}</span>` : "";
   const foot = count || who || tagFoot ? `<div class="card__foot">${count}${CARD.footOrder === "who_tag" ? who + tagFoot : tagFoot + who}</div>` : "";
   const moves = BOARD.lanes.filter((l) => l.id !== c.lane && K.canMove(BOARD, c.lane, l.id)).map((l) => `<button class="menu__item" role="menuitem" data-move="${l.id}"><svg class="icon icon--sm"><use href="#i-arrow-right"/></svg><span>Mover para ${esc(l.name)}</span></button>`).join("");
   return `<article class="card${c.done ? " is-done" : ""}"${ai ? ' data-tone="accent"' : ""} data-id="${c.id}" tabindex="0" aria-label="${esc(c.id + ": " + c.title)}">
     <div class="card__head">
-      <span class="card__lead">${S.id ? `<span class="tag tag--mono">${c.id}</span>` : ""}${upTag}${aiTag}${lock}${tagTop}</span>
+      <span class="card__lead">${S.id ? `<span class="tag tag--mono">${c.id}</span>` : ""}${msTag}${upTag}${aiTag}${lock}${tagTop}</span>
       ${S.menu ? `<div class="dropdown">
         <button class="btn btn--plain btn--neutral btn--sm btn--icon" aria-haspopup="menu" aria-expanded="false" aria-label="Ações de ${c.id}"><svg class="icon"><use href="#i-ellipsis"/></svg></button>
-        <div class="menu menu--end" role="menu" hidden><button class="menu__item" role="menuitem" data-open><svg class="icon icon--sm"><use href="#i-pencil"/></svg><span>Abrir</span></button>${moves}<hr class="separator"><button class="menu__item" role="menuitem" data-remove><svg class="icon icon--sm"><use href="#i-trash-2"/></svg><span>Remover</span></button></div>
+        <div class="menu menu--end" role="menu" hidden><button class="menu__item" role="menuitem" data-open><svg class="icon icon--sm"><use href="#i-pencil"/></svg><span>Abrir</span></button><button class="menu__item" role="menuitem" data-milestone>${ICON("diamond")}<span>${ms ? "Tirar o milestone" : "Marcar como milestone"}</span></button>${moves}<hr class="separator"><button class="menu__item" role="menuitem" data-remove><svg class="icon icon--sm"><use href="#i-trash-2"/></svg><span>Remover</span></button></div>
       </div>` : ""}
     </div>
     <p class="${CARD.titleRole} card__title">${cardCheck(c.done, { labels: CHECK })}${esc(c.title).replace(/`([^`]+)`/g, '<code class="mono">$1</code>')}</p>
     ${foot}
   </article>`;
 }
-// O Backlog fica fechado nos quadros que têm a coluna Pronto pra fazer: os cartões dele não aparecem (a contagem sim) e um
+// O Backlog fica fechado nos quadros que têm a coluna Objetivo da sprint: os cartões dele não aparecem (a contagem sim) e um
 // botão no pé da coluna abre e fecha. Aberto ou fechado fica lembrado neste navegador. O que está pronto fica à mostra na coluna ao lado.
 const FOLD_KEY = "vk-backlog-open";
 let foldOpen = (() => { try { return localStorage.getItem(FOLD_KEY) === "1"; } catch { return false; } })();
@@ -159,7 +161,7 @@ function laneHtml(l, tab = "") {
   const toggle = fold && xs.length ? `<div class="lane__add"><button class="btn btn--plain btn--neutral btn--sm" data-fold aria-expanded="${foldOpen}">${ICON(foldOpen ? "eye-off" : "eye")}${foldOpen ? `Fechar o ${esc(l.name)}` : `Abrir ${xs.length} ${xs.length === 1 ? "cartão" : "cartões"}`}</button></div>` : "";
   return `
     <section class="lane" data-lane="${l.id}" aria-label="${esc(l.name)}">${tab}
-      <header class="lane__head"><h2 class="group-title">${esc(l.name)}</h2><span class="tag">${xs.length}</span></header>
+      <header class="lane__head"><h2 class="group-title">${esc(l.name)}</h2>${l.id === K.READY_LANE ? sprintClock() : ""}<span class="tag">${xs.length}</span></header>
       <div class="lane__cards">${shut ? "" : xs.map(cardHtml).join("")}</div>${toggle}
       <div class="lane__add"><button class="btn btn--plain btn--neutral btn--sm" data-add><svg class="icon icon--sm"><use href="#i-plus"/></svg>Adicionar cartão</button></div>
     </section>`;
@@ -168,6 +170,14 @@ function laneHtml(l, tab = "") {
 // A seta abre e fecha; aberto ou fechado fica lembrado neste navegador. Aberta, elas são colunas como as outras (arrastar, adicionar).
 const SHELF_KEY = "vk-shelf-open";
 let shelfOpen = (() => { try { return localStorage.getItem(SHELF_KEY) === "1"; } catch { return false; } })();
+// O relógio da sprint: discreto, ao lado do título da coluna Objetivo da sprint. Diz qual é a sprint, de quando a quando e
+// quanto falta; o menu dele escolhe a duração (semanas inteiras), que fica no board.json do quadro e vale pro time todo.
+function sprintClock() {
+  const sp = sprint(), weeks = sprintLen() / 7, says = `Sprint ${sp.n} · ${sp.label} · ${sp.left === 1 ? "último dia" : `faltam ${sp.left} dias`}`;
+  const item = (n) => `<button type="button" class="menu__item" role="menuitemradio" aria-checked="${n === weeks}" data-sprint="${n * 7}"><span>${plural(n, "semana", "semanas")}</span>${CHECKED}</button>`;
+  return `<div class="dropdown"><button type="button" class="btn btn--plain btn--neutral btn--sm btn--icon" aria-haspopup="menu" aria-expanded="false" aria-label="${says}. Duração da sprint" title="${says}">${ICON("clock")}</button>
+        <div class="menu" role="menu" aria-label="Duração da sprint" hidden><div class="menu__head"><span class="detail">${says}</span></div><hr class="separator">${K.SPRINT_WEEKS.map(item).join("")}</div></div>`;
+}
 function renderBoard() {
   const shelf = BOARD.lanes.filter((l) => l.shelf), rest = BOARD.lanes.filter((l) => !l.shelf);
   const what = shelf.map((l) => l.name).join(" e ");
@@ -280,12 +290,14 @@ function wlAreas() {
 const stateOf = (c) => (K.isDone(c) ? "done" : ["doing", "review", "backlog"].includes(c.lane) ? c.lane : "backlog");
 const stateName = (st) => (st === "done" ? "Feito" : laneName(st));
 const iso = (d) => d.toISOString().slice(0, 10);
+// Quantos dias dura a sprint do quadro: o que o relógio escolheu (board.json: sprint.days), senão o padrão do WORKLOAD.bend.
+const sprintLen = () => BOARD.sprint?.days ?? WL.sprint_days();
 function sprint() {
   const day = 86400000, from = new Date(SPRINT_FROM + "T00:00:00Z"), now = new Date(iso(new Date()) + "T00:00:00Z");
-  const len = WL.sprint_days(), d = Math.floor((now - from) / day);
+  const len = sprintLen(), d = Math.floor((now - from) / day);
   const start = new Date(+from + WL.sprint_start(d, len) * day), end = new Date(+start + (len - 1) * day);
   const fmt = (x) => x.toLocaleDateString("pt-BR", { day: "numeric", month: "short", timeZone: "UTC" }).replace(".", "");
-  return { n: WL.sprint_index(d, len) + 1, start: iso(start), end: iso(end), label: `${fmt(start)} a ${fmt(end)}` };
+  return { n: WL.sprint_index(d, len) + 1, start: iso(start), end: iso(end), label: `${fmt(start)} a ${fmt(end)}`, left: Math.round((end - now) / day) + 1 };
 }
 function tasksOf(login) {
   const mine = cards.filter((c) => c.who.includes(login) && !K.isShelf(BOARD, c.lane));   // guardado (Brainstorm, Refinamentos) não é carga
@@ -319,7 +331,7 @@ function renderWorkload() {
   const key = (st, color) => { const id = `w${++k}`; bars.set(id, { key: st, color }); return `<span data-bar="${id}"></span>`; };
   const states = wlPeriod === "now" ? ["doing", "review", "backlog"] : STATE_ORDER;
   const head = `<div class="segmented" role="group" id="wl-period"><button type="button" data-v="now" aria-pressed="${wlPeriod === "now"}">Agora</button><button type="button" data-v="sprint" aria-pressed="${wlPeriod === "sprint"}">Sprint ${sp.n}</button></div>
-    <span class="detail">${wlPeriod === "now" ? "Tudo que está aberto agora." : `Sprint ${sp.n} (${sp.label}): o que está aberto e o que foi feito nessas 2 semanas.`}</span>
+    <span class="detail">${wlPeriod === "now" ? "Tudo que está aberto agora." : `Sprint ${sp.n} (${sp.label}): o que está aberto e o que foi feito ${sprintLen() === 7 ? "nessa semana" : `nessas ${sprintLen() / 7} semanas`}.`}</span>
     <div class="load-keys">${states.map((st) => `<span class="load-key">${key(st)}${esc(stateName(st))}</span>`).join("")}</div>`;
   if (wlOn) {
     const ts = tasksOf(wlOn).sort((a, b) => STATE_ORDER.indexOf(stateOf(a)) - STATE_ORDER.indexOf(stateOf(b)));
@@ -394,7 +406,9 @@ initBoard(board, {
 });
 
 board.addEventListener("pick", (e) => {
+  if (e.detail.dataset.sprint) { const days = Number(e.detail.dataset.sprint); return act("sprint", { board: cur, days }, `Sprint de ${plural(days / 7, "semana", "semanas")}`); }
   const id = e.target.closest(".card").dataset.id, item = e.detail;
+  if ("milestone" in item.dataset) { const on = !K.isMilestone(cards.find((x) => x.id === id)); return act("update", { id, kind: on ? K.MILESTONE : "" }, on ? `${id} virou milestone` : `${id} deixou de ser milestone`); }
   if (item.dataset.move) move(id, item.dataset.move);
   if ("open" in item.dataset) openCard(id);
   if ("remove" in item.dataset) act("remove", { id }, `${id} removido`);
@@ -458,6 +472,7 @@ const RELS = { blocked_by: ["Esperando por", "lock"], blocking: ["Bloqueando", "
 // shown: relações que entraram pelo + e ainda não têm cartão; addAt: de qual cartão é a lista em que a linha de adicionar subtask está.
 let editing = null;
 const ICON = (name) => `<svg class="icon icon--sm" aria-hidden="true"><use href="#i-${name}"/></svg>`;
+const MS_ICON = `<svg class="icon icon--sm detail" role="img" aria-label="Milestone"><title>Milestone</title><use href="#i-diamond"/></svg>`;
 const tagChip = tagPill;
 // Em cima fica o mínimo: a coluna é só o nome, as tags são as pílulas e as pessoas são as fotos. Sem tag ou sem pessoa, só o ícone.
 const SHOW = {
@@ -551,7 +566,7 @@ function openCard(id) {
   const up = K.parentOf(cards, id);   // uma subtask mostra de que cartão ela é, e volta pra ele
   dialogEl.setAttribute("aria-label", `${c.id}: ${c.title}`);
   dialogEl.innerHTML = `
-    <header class="dialog__header"><span class="card-dialog__lead">${up ? `<button type="button" class="btn btn--ghost btn--sm mono" data-open-card="${up.id}" aria-label="Abrir ${up.id}: ${esc(up.title)}" title="${esc(up.title)}">${up.id}</button>${ICON("chevron-right")}` : ""}<span class="tag tag--mono">${c.id}</span>
+    <header class="dialog__header"><span class="card-dialog__lead">${up ? `<button type="button" class="btn btn--ghost btn--sm mono" data-open-card="${up.id}" aria-label="Abrir ${up.id}: ${esc(up.title)}" title="${esc(up.title)}">${up.id}</button>${ICON("chevron-right")}` : ""}<span class="tag tag--mono">${c.id}</span>${K.isMilestone(c) ? MS_ICON : ""}
       ${choiceMenu("lane", "Coluna", BOARD.lanes.filter((l) => K.canMove(BOARD, c.lane, l.id)).map((l) => choiceItem("lane", l.id, `<span>${esc(l.name)}</span>`)).join(""))}</span><div class="toolbar__spacer"></div>
       <div class="dropdown"><button type="button" class="btn btn--ghost btn--sm btn--icon" aria-haspopup="menu" aria-expanded="false" aria-label="Ações de ${c.id}"><svg class="icon"><use href="#i-ellipsis"/></svg></button>
         <div class="menu menu--end" role="menu" hidden><button type="button" class="menu__item" role="menuitem" data-remove>${ICON("trash-2")}<span>Remover</span></button></div></div>

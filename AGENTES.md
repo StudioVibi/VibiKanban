@@ -15,7 +15,7 @@ Regras para um agente de IA que usa o `vk`. Leia antes do primeiro comando.
    - `vk item <ID> "<texto>"` acrescenta um item (`--list Nome` escolhe ou cria a lista).
    - `vk tick <ID> <n>` marca o item n (1 = o primeiro, contando todas as listas do cartão); `--off` desmarca.
 3. **Subtask** (`vk add "<título>" --parent <ID>`) só quando um item do checklist vira trabalho com coluna própria.
-4. **Mover o cartão é o status:** `vk move <ID> ready`, `doing`, `review`, `done`. Do Backlog o cartão passa primeiro por `ready` (Pronto pra fazer): `vk move <ID> doing` direto do Backlog dá erro.
+4. **Mover o cartão é o status:** `vk move <ID> ready`, `doing`, `review`, `done`. Do Backlog o cartão passa primeiro por `ready` (Objetivo da sprint): `vk move <ID> doing` direto do Backlog dá erro.
 5. **O detalhe de cada ação fica no commit**, não no quadro.
 6. **Teto: 5 cards de IA abertos por agente em cada quadro.** Passou disso, o `vk add` avisa. Antes de criar outro, feche ou junte o que já existe.
 

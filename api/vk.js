@@ -70,7 +70,7 @@ export default async function handler(req, res) {
     if (!s) return send(res, route === "board" ? 200 : 401, { auth: "github", user: null, error: "Entre com GitHub." });
 
     if (route === "board" && req.method === "GET") return send(res, 200, snapshot(await G.load(s.token, repo, branch), s.login));
-    if (req.method === "POST" && ["move", "add", "update", "remove", "tags", "sub", "subs", "rel"].includes(route)) {
+    if (req.method === "POST" && ["move", "add", "update", "remove", "tags", "sprint", "sub", "subs", "rel"].includes(route)) {
       const input = await body(req);
       const state = await G.change(s.token, repo, ({ boards }) => {
         const out = K.apply(boards, route, input, s.login);

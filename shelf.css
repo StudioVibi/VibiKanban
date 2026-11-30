@@ -13,6 +13,9 @@
   justify-content: center;
 }
 
+/* O relógio da sprint fica logo depois do título da coluna; a contagem continua no fim da linha. */
+.lane__head > .dropdown { margin-right: auto; margin-left: var(--space-1); }
+
 /* ---------- Rolagem: o quadro tem a altura da tela (o app mede, fitBoard) ----------
    A página não rola; o quadro rola pros lados (a barra fica no fim dele, acima do menu flutuante)
    e cada coluna comprida rola por dentro, com o título fixo em cima e o "Adicionar cartão" fixo embaixo. */
