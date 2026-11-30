@@ -74,7 +74,7 @@ _aninhadas no pai: **DB-67** (em DB-62), **DB-69** (em DB-8), **DB-70** (em DB-8
   - **DB-93** Ilustração da Katarina com arma `Art` · Backlog
   - **DB-94** Ilustração do Bend Heal `Art` · Backlog
   - **DB-95** Ilustração do Bend Burst `Art` · Backlog
-- **DB-97** Sistema de quest: UI e escopo — @isabellaherman `Game design`
+- **DB-97** Sistema de quest: UI e escopo — @isabellaherman `Game design` `ui`
 - **DB-2** Dar continuidade no sistema de embaralhamento — @isabellaherman `Game design` `ui` · 0/2
 - **DB-23** Multiplayer mode: weekend duels — @isabellaherman @Ostrowskii `development` `ui` · 4/10 · espera DB-28
 - **DB-29** Dungeon Pocket — objetivos macro do port — @mete-marcha `Production` · 4/16 · IA
