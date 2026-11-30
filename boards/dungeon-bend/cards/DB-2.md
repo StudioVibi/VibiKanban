@@ -3,7 +3,7 @@ id: DB-2
 lane: doing
 who: isabellaherman
 tags: Game design, ui
-order: 2
+order: 1.25
 ---
 
 # Dar continuidade no sistema de embaralhamento
