@@ -7,9 +7,9 @@ flowchart TD
   brainstorm["Brainstorm · 0"] --> refinamentos["Refinamentos · 0"]
   refinamentos --> backlog["Backlog · 4"]
   backlog --> ready["Objetivo da sprint · 0"]
-  ready --> doing["Fazendo · 1"]
+  ready --> doing["Fazendo · 0"]
   doing --> review["Revisão · 0"]
-  review --> done["Feito · 3"]
+  review --> done["Feito · 4"]
   review -->|ajustes| doing
   doing:::blue
   review:::yellow
@@ -35,16 +35,17 @@ _vazio_
 
 _vazio_
 
-## Fazendo · 1
+## Fazendo · 0
 
-- **GE-2** Unblock Vibi Mercury account — @isabellaherman
+_vazio_
 
 ## Revisão · 0
 
 _vazio_
 
-## Feito · 3
+## Feito · 4
 
 - ✓ **GE-7** kanban: criar mais um espaço para tarefas — @Ostrowskii @isabellaherman
 - ✓ **GE-8** kangan: bug de modal e de lista — @Ostrowskii
+- **GE-2** Unblock Vibi Mercury account — @isabellaherman
 - ✓ **GE-1** simulando art 3d com gaussian splats — @Ostrowskii
