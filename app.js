@@ -133,14 +133,14 @@ function cardHtml(c) {
   // Card de gente em que a IA entrou continua de gente: só a foto dela é a de IA.
   const ai = K.aiCard(MEMBERS, c), aiTag = ai ? `<span class="tag tag--accent" title="Criado por ${esc(MEMBERS[c.by].name)} (IA)">${ICON("wand-sparkles")}</span>` : "";
   // Uma subtask diz de que cartão ela é, ao lado do número dela (a tag neutra da lib, discreta).
-  // Milestone (kind: milestone): um losango só de contorno, no tom apagado da lib (.detail), ao lado do número.
+  // Milestone (kind: milestone): o losango roxo da lib (.card__milestone), a primeira coisa da linha de cima, antes do número e das tags.
   const ms = K.isMilestone(c), msTag = ms ? MS_ICON : "";
   const up = K.parentOf(cards, c.id), upTag = up ? `<span class="tag tag--mono" title="Subtask de ${up.id}">↳ ${up.id}</span>` : "";
   const foot = count || who || tagFoot ? `<div class="card__foot">${count}${CARD.footOrder === "who_tag" ? who + tagFoot : tagFoot + who}</div>` : "";
   const moves = BOARD.lanes.filter((l) => l.id !== c.lane && K.canMove(BOARD, c.lane, l.id)).map((l) => `<button class="menu__item" role="menuitem" data-move="${l.id}"><svg class="icon icon--sm"><use href="#i-arrow-right"/></svg><span>Mover para ${esc(l.name)}</span></button>`).join("");
   return `<article class="card${c.done ? " is-done" : ""}"${ai ? ' data-tone="accent"' : ""} data-id="${c.id}" tabindex="0" aria-label="${esc(c.id + ": " + c.title)}">
     <div class="card__head">
-      <span class="card__lead">${S.id ? `<span class="tag tag--mono">${c.id}</span>` : ""}${msTag}${upTag}${aiTag}${lock}${tagTop}</span>
+      <span class="card__lead">${msTag}${S.id ? `<span class="tag tag--mono">${c.id}</span>` : ""}${upTag}${aiTag}${lock}${tagTop}</span>
       ${S.menu ? `<div class="dropdown">
         <button class="btn btn--plain btn--neutral btn--sm btn--icon" aria-haspopup="menu" aria-expanded="false" aria-label="Ações de ${c.id}"><svg class="icon"><use href="#i-ellipsis"/></svg></button>
         <div class="menu menu--end" role="menu" hidden><button class="menu__item" role="menuitem" data-open><svg class="icon icon--sm"><use href="#i-pencil"/></svg><span>Abrir</span></button><button class="menu__item" role="menuitem" data-milestone>${ICON("diamond")}<span>${ms ? "Tirar o milestone" : "Marcar como milestone"}</span></button>${moves}<hr class="separator"><button class="menu__item" role="menuitem" data-remove><svg class="icon icon--sm"><use href="#i-trash-2"/></svg><span>Remover</span></button></div>
@@ -472,7 +472,7 @@ const RELS = { blocked_by: ["Esperando por", "lock"], blocking: ["Bloqueando", "
 // shown: relações que entraram pelo + e ainda não têm cartão; addAt: de qual cartão é a lista em que a linha de adicionar subtask está.
 let editing = null;
 const ICON = (name) => `<svg class="icon icon--sm" aria-hidden="true"><use href="#i-${name}"/></svg>`;
-const MS_ICON = `<svg class="icon icon--sm detail" role="img" aria-label="Milestone"><title>Milestone</title><use href="#i-diamond"/></svg>`;
+const MS_ICON = `<svg class="icon icon--sm card__milestone" role="img" aria-label="Milestone"><title>Milestone</title><use href="#i-diamond"/></svg>`;
 const tagChip = tagPill;
 // Em cima fica o mínimo: a coluna é só o nome, as tags são as pílulas e as pessoas são as fotos. Sem tag ou sem pessoa, só o ícone.
 const SHOW = {
@@ -566,7 +566,7 @@ function openCard(id) {
   const up = K.parentOf(cards, id);   // uma subtask mostra de que cartão ela é, e volta pra ele
   dialogEl.setAttribute("aria-label", `${c.id}: ${c.title}`);
   dialogEl.innerHTML = `
-    <header class="dialog__header"><span class="card-dialog__lead">${up ? `<button type="button" class="btn btn--ghost btn--sm mono" data-open-card="${up.id}" aria-label="Abrir ${up.id}: ${esc(up.title)}" title="${esc(up.title)}">${up.id}</button>${ICON("chevron-right")}` : ""}<span class="tag tag--mono">${c.id}</span>${K.isMilestone(c) ? MS_ICON : ""}
+    <header class="dialog__header"><span class="card-dialog__lead">${up ? `<button type="button" class="btn btn--ghost btn--sm mono" data-open-card="${up.id}" aria-label="Abrir ${up.id}: ${esc(up.title)}" title="${esc(up.title)}">${up.id}</button>${ICON("chevron-right")}` : ""}${K.isMilestone(c) ? MS_ICON : ""}<span class="tag tag--mono">${c.id}</span>
       ${choiceMenu("lane", "Coluna", BOARD.lanes.filter((l) => K.canMove(BOARD, c.lane, l.id)).map((l) => choiceItem("lane", l.id, `<span>${esc(l.name)}</span>`)).join(""))}</span><div class="toolbar__spacer"></div>
       <div class="dropdown"><button type="button" class="btn btn--ghost btn--sm btn--icon" aria-haspopup="menu" aria-expanded="false" aria-label="Ações de ${c.id}"><svg class="icon"><use href="#i-ellipsis"/></svg></button>
         <div class="menu menu--end" role="menu" hidden><button type="button" class="menu__item" role="menuitem" data-remove>${ICON("trash-2")}<span>Remover</span></button></div></div>
