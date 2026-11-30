@@ -1,7 +1,7 @@
 ---
 id: GE-9
 lane: backlog
-who: isabellaherman
+who: Leon-nis, Ostrowskii
 by: isabellaherman
 tags: 
 order: 7

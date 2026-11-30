@@ -5,6 +5,6 @@
 | Quadro | Prefixo | Abertos | Quem tem cartão |
 |---|---|---|---|
 | [Dungeon Bend](boards/dungeon-bend/BOARD.md) | DB | 70 | @Leon-nis @isabellaherman @Ostrowskii @mete-marcha @diegosanches-art @ilymeiib @oootavio |
-| [Geral](boards/geral/BOARD.md) | GE | 5 | @isabellaherman @Ostrowskii |
+| [Geral](boards/geral/BOARD.md) | GE | 5 | @isabellaherman @Ostrowskii @Leon-nis |
 | [Harness](boards/harness/BOARD.md) | HN | 12 | @isabellaherman @Ostrowskii @diegosanches-art @ilymeiib @Leon-nis |
 | [Morrow Days](boards/morrow-days/BOARD.md) | MD | 2 | @ilymeiib @isabellaherman |
