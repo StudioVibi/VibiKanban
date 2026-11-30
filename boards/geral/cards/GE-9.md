@@ -1,10 +1,10 @@
 ---
 id: GE-9
-lane: backlog
+lane: ready
 who: Leon-nis, Ostrowskii
 by: isabellaherman
 tags: 
-order: 7
+order: 1
 ---
 
 # Encontrar uma forma efetiva do harness criar uma lei
