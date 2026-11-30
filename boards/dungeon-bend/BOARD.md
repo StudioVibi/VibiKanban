@@ -5,8 +5,8 @@
 ```mermaid
 flowchart TD
   brainstorm["Brainstorm · 0"] --> refinamentos["Refinamentos · 2"]
-  refinamentos --> backlog["Backlog · 48"]
-  backlog --> doing["Fazendo · 9"]
+  refinamentos --> backlog["Backlog · 47"]
+  backlog --> doing["Fazendo · 10"]
   doing --> review["Revisão · 5"]
   review --> done["Feito · 23"]
   review -->|ajustes| doing
@@ -24,7 +24,7 @@ _vazio_
 - **DB-46** bug visual: aviso de att pisca — @Ostrowskii
 - **DB-47** qual booster estamos? — @Ostrowskii
 
-## Backlog · 48
+## Backlog · 47
 
 - **DB-5** Implementar sistema de logue e ganhe — @Ostrowskii @isabellaherman `ui` · 0/7 · espera DB-22
 - **DB-24** DB lista de amigos — @Ostrowskii @isabellaherman
@@ -63,7 +63,7 @@ _vazio_
 - **DB-87** 🚒 Socorro tasks — @Leon-nis · 0/1
   - **DB-88** SFX collected rewards, drop-gold2, weapon broken · Backlog
 - **DB-89** Nova animação de ultimate — @diegosanches-art `Art` · 0/6
-  - **DB-90** Animação do raio de fundo · Backlog
+  - **DB-90** Animação do raio de fundo · Fazendo
   - **DB-91** Ilustração do Alberto · Backlog
   - **DB-92** Ilustração da Katarina sem arma · Backlog
   - **DB-93** Ilutração da Katarina com arma · Backlog
@@ -71,7 +71,7 @@ _vazio_
   - **DB-95** Ilustração do Bend Burst · Backlog
 _aninhadas no pai: **DB-67** (em DB-62), **DB-69** (em DB-8), **DB-70** (em DB-8), **DB-71** (em DB-62), **DB-72** (em DB-8), **DB-73** (em DB-8), **DB-76** (em DB-8)_
 
-## Fazendo · 9
+## Fazendo · 10
 
 - **DB-2** Dar continuidade no sistema de embaralhamento — @isabellaherman `Game design` `ui` · 0/2
 - **DB-23** Multiplayer mode: weekend duels — @isabellaherman @Ostrowskii `development` `ui` · 4/10 · espera DB-28
@@ -98,6 +98,7 @@ _aninhadas no pai: **DB-67** (em DB-62), **DB-69** (em DB-8), **DB-70** (em DB-8
   - **DB-67** Artifact: Patch notes & PR #138 rework-gold — @Leon-nis `Production` · Backlog
   - **DB-71** Testing: rework-gold — @Leon-nis `Testing` · Backlog
 - **DB-75** GDD: Progressao & Balanceamento — @Leon-nis `Pitch` `Production`
+_aninhadas no pai: **DB-90** (em DB-89)_
 
 ## Revisão · 5
 
