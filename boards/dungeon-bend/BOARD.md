@@ -6,7 +6,7 @@
 flowchart TD
   brainstorm["Brainstorm · 0"] --> refinamentos["Refinamentos · 2"]
   refinamentos --> backlog["Backlog · 47"]
-  backlog --> ready["Objetivo da sprint · 3"]
+  backlog --> ready["Objetivo da sprint · 4"]
   ready --> doing["Fazendo · 11"]
   doing --> review["Revisão · 5"]
   review --> done["Feito · 23"]
@@ -67,11 +67,12 @@ _vazio_
 - **DB-98** Animação de entrada do Magic Shield — @diegosanches-art `Art`
 _aninhadas no pai: **DB-67** (em DB-62), **DB-69** (em DB-8), **DB-70** (em DB-8), **DB-71** (em DB-62), **DB-72** (em DB-8), **DB-73** (em DB-8), **DB-76** (em DB-8), **DB-92** (em DB-89), **DB-93** (em DB-89), **DB-94** (em DB-89), **DB-95** (em DB-89)_
 
-## Objetivo da sprint · 3
+## Objetivo da sprint · 4
 
 - **DB-97** Sistema de quest: UI e escopo — @isabellaherman `Game design` `ui`
 - **DB-99** Explorar possibilidades de shader de outline — @isabellaherman
 - **DB-2** Finalizar UI do novo sistema de embaralhamento embaralhamento — @isabellaherman `Game design` `ui` · 0/4
+- **DB-100** Prototipar novos — @isabellaherman
 
 ## Fazendo · 11
 
