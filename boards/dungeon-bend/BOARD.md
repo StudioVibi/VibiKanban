@@ -70,7 +70,7 @@ _aninhadas no pai: **DB-67** (em DB-62), **DB-69** (em DB-8), **DB-70** (em DB-8
   - **DB-90** Animação do raio de fundo · Fazendo
   - **DB-91** Ilustração do Alberto · Fazendo
   - **DB-92** Ilustração da Katarina sem arma · Backlog
-  - **DB-93** Ilutração da Katarina com arma · Backlog
+  - **DB-93** Ilustração da Katarina com arma · Backlog
   - **DB-94** Ilustração do Bend Heal · Backlog
   - **DB-95** Ilustração do Bend Burst · Backlog
 - **DB-2** Dar continuidade no sistema de embaralhamento — @isabellaherman `Game design` `ui` · 0/2
