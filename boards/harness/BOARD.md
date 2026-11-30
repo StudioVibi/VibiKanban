@@ -38,7 +38,7 @@ _vazio_
 ## Objetivo da sprint · 2
 
 - **HN-20** Encontrar uma forma efetiva do harness criar uma lei — @Leon-nis @Ostrowskii
-- **HN-21** UniiBot — @isabellaherman · milestone
+- **HN-21** UniiBots — @isabellaherman · milestone
 
 ## Fazendo · 3
 
