@@ -71,7 +71,7 @@ _aninhadas no pai: **DB-67** (em DB-62), **DB-69** (em DB-8), **DB-70** (em DB-8
   - **DB-91** Ilustração do Alberto · Fazendo
   - **DB-92** Ilustração da Katarina sem arma `Art` · Backlog
   - **DB-93** Ilustração da Katarina com arma `Art` · Backlog
-  - **DB-94** Ilustração do Bend Heal · Backlog
+  - **DB-94** Ilustração do Bend Heal `Art` · Backlog
   - **DB-95** Ilustração do Bend Burst · Backlog
 - **DB-2** Dar continuidade no sistema de embaralhamento — @isabellaherman `Game design` `ui` · 0/2
 - **DB-23** Multiplayer mode: weekend duels — @isabellaherman @Ostrowskii `development` `ui` · 4/10 · espera DB-28
