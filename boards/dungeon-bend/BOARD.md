@@ -7,7 +7,7 @@ flowchart TD
   brainstorm["Brainstorm · 0"] --> refinamentos["Refinamentos · 2"]
   refinamentos --> backlog["Backlog · 47"]
   backlog --> ready["Pronto pra fazer · 0"]
-  ready --> doing["Fazendo · 13"]
+  ready --> doing["Fazendo · 14"]
   doing --> review["Revisão · 5"]
   review --> done["Feito · 23"]
   review -->|ajustes| doing
@@ -71,7 +71,7 @@ _aninhadas no pai: **DB-67** (em DB-62), **DB-69** (em DB-8), **DB-70** (em DB-8
 
 _vazio_
 
-## Fazendo · 13
+## Fazendo · 14
 
 - **DB-89** Nova animação de ultimate — @diegosanches-art `Art` · 0/6
   - **DB-90** Animação do raio de fundo · Fazendo
@@ -106,6 +106,7 @@ _vazio_
   - **DB-67** Artifact: Patch notes & PR #138 rework-gold — @Leon-nis `Production` · Backlog
   - **DB-71** Testing: rework-gold — @Leon-nis `Testing` · Backlog
 - **DB-75** GDD: Progressao & Balanceamento — @Leon-nis `Pitch` `Production`
+- **DB-99** Explorar possibilidades de shader de outline — @isabellaherman
 
 ## Revisão · 5
 
