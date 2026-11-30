@@ -72,8 +72,8 @@ _aninhadas no pai: **DB-67** (em DB-62), **DB-69** (em DB-8), **DB-70** (em DB-8
 ## Objetivo da sprint · 4
 
 - **DB-2** Finalizar UI do novo sistema de embaralhamento embaralhamento — @isabellaherman `Game design` `ui` · 0/4
-- **DB-28** Arte para o evento de fim de semana `Art`
 - **DB-99** Explorar possibilidades de shader de outline — @isabellaherman
+- **DB-28** Arte para o evento de fim de semana `Art`
 - **DB-100** Prototipar novos items e personagens — @isabellaherman
 
 ## Fazendo · 10
