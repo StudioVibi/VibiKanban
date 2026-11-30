@@ -35,7 +35,7 @@ _vazio_
 
 - **GE-9** Encontrar uma forma efetiva do harness criar uma lei — @Leon-nis @Ostrowskii
 - **GE-10** Leis do bend não funciona/o editor não ta aplicando elas — @Ostrowskii
-- **GE-11** UniiBot — @isabellaherman
+- **GE-11** UniiBot — @isabellaherman · milestone
 
 ## Fazendo · 0
 
