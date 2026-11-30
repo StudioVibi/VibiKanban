@@ -7,4 +7,4 @@ tags:
 order: 7
 ---
 
-# Encontrar uma forma efetiva do
+# Encontrar uma forma efetiva do harness criar uma lei
