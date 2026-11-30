@@ -18,6 +18,7 @@ const HELP = `vk: os quadros no terminal
   vk add "<título>" --parent ID [--lane L] [--tags A,B] [--who W,X]
                                      uma subtask do cartão ID (um cartão inteiro: aparece na coluna dela e dentro dele)
   vk move <ID> <coluna> [--before ID]
+  vk send <ID> <quadro>              leva o cartão pra outro quadro (lá ele ganha o número do quadro; subtasks e relações não vão)
   vk edit <ID> [--title T] [--tags A,B] [--who W,X] [--lane L] [--blocked-by A,B] [--milestone | --no-milestone]
                                      --milestone: o cartão vira um milestone (um marco do quadro); --no-milestone desfaz
                                      --blocked-by: os cartões que este espera (vazio "" tira todos)
@@ -116,6 +117,13 @@ try {
       const r = K.move(b.board, b.cards, c.id, lane.id, flags.before ? find(flags.before).c.id : null);
       console.log(r.message.replace(/^board: /, ""));
       done(save(root, state, b.slug, { changed: [r.card], message: r.message, who: whoami(root), push: !!flags.push }));
+      break;
+    }
+    case "send": {
+      const { c } = find(args[0] ?? die("vk send <ID> <quadro>")), to = pickBoard(args[1]);
+      const r = K.send(boards, c.id, to.slug);
+      console.log(r.message.replace(/^board: /, ""));
+      done(save(root, state, r.from.slug, { removed: [r.old], changed: r.changed, also: [{ slug: r.to.slug, changed: [r.card] }], message: r.message, who: whoami(root), push: !!flags.push }));
       break;
     }
     case "edit": {

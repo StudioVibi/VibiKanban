@@ -139,12 +139,14 @@ function cardHtml(c) {
   const up = K.parentOf(cards, c.id), upTag = up ? `<span class="tag tag--mono" title="Subtask de ${up.id}">↳ ${up.id}</span>` : "";
   const foot = count || who || tagFoot ? `<div class="card__foot">${count}${CARD.footOrder === "who_tag" ? who + tagFoot : tagFoot + who}</div>` : "";
   const moves = BOARD.lanes.filter((l) => l.id !== c.lane && K.canMove(BOARD, c.lane, l.id)).map((l) => `<button class="menu__item" role="menuitem" data-move="${l.id}"><svg class="icon icon--sm"><use href="#i-arrow-right"/></svg><span>Mover para ${esc(l.name)}</span></button>`).join("");
+  // Trocar de quadro: o cartão vai pra outro quadro (lá ele ganha o número do quadro). Um item por quadro, depois das colunas.
+  const sends = K.byName(BOARDS).filter((b) => b.slug !== cur).map((b) => `<button class="menu__item" role="menuitem" data-send="${b.slug}"><svg class="icon icon--sm"><use href="#i-arrow-up-down"/></svg><span>Mover para o quadro ${esc(b.board.name)}</span></button>`).join("");
   return `<article class="card${c.done ? " is-done" : ""}"${ai ? ' data-tone="accent"' : ""}${ms ? ' data-kind="milestone"' : ""} data-id="${c.id}" tabindex="0" aria-label="${esc(c.id + ": " + c.title)}">
     <div class="card__head">
       <span class="card__lead">${msTag}${S.id ? `<span class="tag tag--mono">${c.id}</span>` : ""}${upTag}${aiTag}${lock}${tagTop}</span>
       ${S.menu ? `<div class="dropdown">
         <button class="btn btn--plain btn--neutral btn--sm btn--icon" aria-haspopup="menu" aria-expanded="false" aria-label="Ações de ${c.id}"><svg class="icon"><use href="#i-ellipsis"/></svg></button>
-        <div class="menu menu--end" role="menu" hidden><button class="menu__item" role="menuitem" data-open><svg class="icon icon--sm"><use href="#i-pencil"/></svg><span>Abrir</span></button><button class="menu__item" role="menuitem" data-milestone>${ICON("diamond")}<span>${ms ? "Tirar o milestone" : "Marcar como milestone"}</span></button>${moves}<hr class="separator"><button class="menu__item" role="menuitem" data-remove><svg class="icon icon--sm"><use href="#i-trash-2"/></svg><span>Remover</span></button></div>
+        <div class="menu menu--end" role="menu" hidden><button class="menu__item" role="menuitem" data-open><svg class="icon icon--sm"><use href="#i-pencil"/></svg><span>Abrir</span></button><button class="menu__item" role="menuitem" data-milestone>${ICON("diamond")}<span>${ms ? "Tirar o milestone" : "Marcar como milestone"}</span></button>${moves}${sends ? `<hr class="separator">${sends}` : ""}<hr class="separator"><button class="menu__item" role="menuitem" data-remove><svg class="icon icon--sm"><use href="#i-trash-2"/></svg><span>Remover</span></button></div>
       </div>` : ""}
     </div>
     <p class="${CARD.titleRole} card__title">${cardCheck(c.done, { labels: CHECK })}${esc(c.title).replace(/`([^`]+)`/g, '<code class="mono">$1</code>')}</p>
@@ -410,6 +412,7 @@ board.addEventListener("pick", (e) => {
   if (e.detail.dataset.sprint) { const days = Number(e.detail.dataset.sprint); return act("sprint", { board: cur, days }, `Sprint de ${plural(days / 7, "semana", "semanas")}`); }
   const id = e.target.closest(".card").dataset.id, item = e.detail;
   if ("milestone" in item.dataset) { const on = !K.isMilestone(cards.find((x) => x.id === id)); return act("update", { id, kind: on ? K.MILESTONE : "" }, on ? `${id} virou milestone` : `${id} deixou de ser milestone`); }
+  if (item.dataset.send) return act("send", { id, board: item.dataset.send }, `${id} foi para o quadro ${K.findBoard(BOARDS, item.dataset.send)?.board.name}`);
   if (item.dataset.move) move(id, item.dataset.move);
   if ("open" in item.dataset) openCard(id);
   if ("remove" in item.dataset) act("remove", { id }, `${id} removido`);
