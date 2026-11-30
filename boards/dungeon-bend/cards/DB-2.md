@@ -14,3 +14,5 @@ https://claude.ai/artifact/QfxWwKpTtiDaa4BQ5SpsEo
 
 - [ ] Adicionar
 - [ ] Finalizar a UI do novo sistema de embaralhamento
+- [ ] Menu lateral
+- [ ] Menu lateral
