@@ -6,7 +6,7 @@
 flowchart TD
   brainstorm["Brainstorm · 0"] --> refinamentos["Refinamentos · 0"]
   refinamentos --> backlog["Backlog · 4"]
-  backlog --> ready["Objetivo da sprint · 2"]
+  backlog --> ready["Objetivo da sprint · 1"]
   ready --> doing["Fazendo · 0"]
   doing --> review["Revisão · 0"]
   review --> done["Feito · 4"]
@@ -31,10 +31,9 @@ _vazio_
 - **GE-5** Filtro de Task — @isabellaherman
 - **GE-6** Criar Kanban e organizar estrutura — @isabellaherman
 
-## Objetivo da sprint · 2
+## Objetivo da sprint · 1
 
 - **GE-10** Leis do bend não funciona/o editor não ta aplicando elas — @Ostrowskii
-- **GE-11** UniiBot — @isabellaherman · milestone
 
 ## Fazendo · 0
 
