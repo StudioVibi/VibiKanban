@@ -7,4 +7,4 @@ tags:
 order: 7
 ---
 
-# Encontrar uma forma efetiva de usar as leis
+# Encontrar uma forma efetiva do

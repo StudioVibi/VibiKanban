@@ -30,7 +30,7 @@ _vazio_
 - **GE-4** Subtask: Formato de Link ou Lista — @isabellaherman
 - **GE-5** Filtro de Task — @isabellaherman
 - **GE-6** Criar Kanban e organizar estrutura — @isabellaherman
-- **GE-9** Encontrar uma forma efetiva de usar as leis — @isabellaherman
+- **GE-9** Encontrar uma forma efetiva do — @isabellaherman
 
 ## Objetivo da sprint · 0
 
