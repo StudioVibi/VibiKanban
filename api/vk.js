@@ -39,7 +39,15 @@ async function body(req) {
   let s = ""; for await (const d of req) s += d;
   return s ? JSON.parse(s) : {};
 }
-const origin = (req) => env("VK_ORIGIN") || `https://${req.headers["x-forwarded-host"] || req.headers.host}`;
+// VK_ORIGIN fixa o callback. Sem ela, um host da Vercel (*.vercel.app) não pode mudar a redirect_uri:
+// o GitHub só aceita a URL cadastrada, que é a do site.
+const origin = (req) => {
+  const set = env("VK_ORIGIN");
+  if (set) return set.replace(/\/$/, "");
+  const host = String(req.headers["x-forwarded-host"] || req.headers.host || "").split(",")[0].trim().replace(/:\d+$/, "");
+  if (!host || host.endsWith(".vercel.app")) return "https://work.studiovibi.com";
+  return `https://${host}`;
+};
 const snapshot = ({ boards, members }, user) => ({ auth: "github", user, boards, members: members ?? {} });
 
 export default async function handler(req, res) {
@@ -47,42 +55,66 @@ export default async function handler(req, res) {
   const route = (url.searchParams.get("route") || url.pathname.replace(/^\/api\/?/, "")).replace(/^\/+|\/+$/g, "");
   const repo = env("VK_REPO", "StudioVibi/VibiKanban"), branch = env("VK_BRANCH", "main");
   const c = cookies(req), s = c[SESSION] ? open(c[SESSION]) : null;
+  // Cada uso da sessão empurra o vencimento. O valor cifrado não muda, então não nasce outro token.
+  const refresh = (headers = {}) => {
+    if (!s?.login || !c[SESSION]) return headers;
+    const next = cookie(SESSION, c[SESSION], MONTH);
+    const prev = headers["set-cookie"];
+    if (prev == null) return { ...headers, "set-cookie": next };
+    return { ...headers, "set-cookie": Array.isArray(prev) ? [...prev, next] : [prev, next] };
+  };
   try {
-    // Login: GitHub OAuth (com state contra CSRF).
+    // Login: GitHub OAuth (com state contra CSRF). Quem já tem sessão não ganha outro token
+    // (o GitHub guarda 10 por pessoa e revoga os antigos). Dois cliques reusam o mesmo state.
     if (route === "auth/login") {
-      const state = crypto.randomBytes(16).toString("hex");
+      if (s?.login && s?.token) return go(res, "/", refresh());
+      const state = c[STATE] || crypto.randomBytes(16).toString("hex");
       const q = new URLSearchParams({ client_id: env("GITHUB_CLIENT_ID", ""), redirect_uri: `${origin(req)}/api/auth/callback`, scope: env("VK_SCOPE", "public_repo"), state });
       return go(res, `${env("GITHUB_WEB", "https://github.com")}/login/oauth/authorize?${q}`, { "set-cookie": cookie(STATE, state, 600) });
     }
     if (route === "auth/callback") {
-      if (!url.searchParams.get("code") || url.searchParams.get("state") !== c[STATE]) return go(res, "/?login=erro");
+      if (!url.searchParams.get("code") || url.searchParams.get("state") !== c[STATE]) { console.error("auth/callback", "state ou code inválido"); return go(res, "/?login=erro"); }
       const t = await fetch(`${env("GITHUB_WEB", "https://github.com")}/login/oauth/access_token`, {
         method: "POST", headers: { accept: "application/json", "content-type": "application/json" },
         body: JSON.stringify({ client_id: env("GITHUB_CLIENT_ID"), client_secret: env("GITHUB_CLIENT_SECRET"), code: url.searchParams.get("code"), redirect_uri: `${origin(req)}/api/auth/callback` }),
-      }).then((r) => r.json());
-      if (!t.access_token) return go(res, "/?login=erro");
-      const login = await G.user(t.access_token);
-      return go(res, "/", { "set-cookie": [cookie(SESSION, seal({ login, token: t.access_token }), MONTH), cookie(STATE, "", 0)] });
+      }).then((r) => r.json()).catch((e) => { console.error("auth/callback", e.message); return {}; });
+      if (!t.access_token) { console.error("auth/callback", t.error || "sem access_token"); return go(res, "/?login=erro"); }
+      try {
+        const login = await G.user(t.access_token);
+        return go(res, "/", { "set-cookie": [cookie(SESSION, seal({ login, token: t.access_token }), MONTH), cookie(STATE, "", 0)] });
+      } catch (e) { console.error("auth/callback", e.status || "", e.message); return go(res, "/?login=erro"); }
     }
     if (route === "logout" && req.method === "POST") return send(res, 200, { auth: "github", user: null }, { "set-cookie": cookie(SESSION, "", 0) });
 
     // Sem login, a API só diz que precisa entrar.
     if (!s) return send(res, route === "board" ? 200 : 401, { auth: "github", user: null, error: "Entre com GitHub." });
 
-    if (route === "board" && req.method === "GET") return send(res, 200, snapshot(await G.load(s.token, repo, branch), s.login));
+    if (route === "board" && req.method === "GET") {
+      try { return send(res, 200, snapshot(await G.load(s.token, repo, branch), s.login), refresh()); }
+      catch (e) {
+        if (e.status === 401) throw e;   // token revogado: o catch de fora derruba a sessão
+        console.error("board", e.status || "", e.message);
+        const denied = e.status === 403 || e.status === 404 || /permission|not accessible|resource not/i.test(e.message || "");
+        return send(res, denied ? 403 : 503, { auth: "github", user: s.login, error: denied ? `Sem permissão de escrita em ${repo}. Peça acesso ao repositório.` : "Não deu para ler o quadro. Tente de novo." }, refresh());
+      }
+    }
     if (req.method === "POST" && ["move", "add", "update", "remove", "send", "tags", "sprint", "sub", "subs", "rel"].includes(route)) {
       const input = await body(req);
       const state = await G.change(s.token, repo, ({ boards }) => {
         const out = K.apply(boards, route, input, s.login);
         return out && { ...out, who: s.login };
       }, branch);
-      return send(res, 200, snapshot(state, s.login));
+      return send(res, 200, snapshot(state, s.login), refresh());
     }
     return send(res, 404, { error: "não existe" });
   } catch (e) {
+    console.error(route || "api", e.status || "", e.message);
     // Token vencido ou revogado: a sessão cai e a pessoa entra de novo.
     if (e.status === 401) return send(res, 401, { auth: "github", user: null, error: "Sessão do GitHub expirou. Entre de novo." }, { "set-cookie": cookie(SESSION, "", 0) });
-    if (e.status === 403 || e.status === 404 || /permission|not accessible|resource not/i.test(e.message)) return send(res, 403, { error: `Sem permissão de escrita em ${repo}. Peça acesso ao repositório.` });
-    return send(res, 400, { error: e.message });
+    const denied = e.status === 403 || e.status === 404 || /permission|not accessible|resource not/i.test(e.message || "");
+    const error = denied ? `Sem permissão de escrita em ${repo}. Peça acesso ao repositório.` : e.message;
+    // Sessão ainda válida: devolve o user para a tela não parecer logout.
+    if (s?.login) return send(res, denied ? 403 : 400, { auth: "github", user: s.login, error }, refresh());
+    return send(res, denied ? 403 : 400, { error });
   }
 }
