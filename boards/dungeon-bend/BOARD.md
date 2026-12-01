@@ -82,7 +82,7 @@ _aninhadas no pai: **DB-67** (em DB-62), **DB-70** (em DB-8), **DB-71** (em DB-6
 
 ## Fazendo · 11
 
-- **DB-2** Finalizar UI do novo sistema de embaralhamento embaralhamento — @isabellaherman `Game design` `ui` · 0/3
+- **DB-2** Finalizar UI do novo sistema de embaralhamento embaralhamento — @isabellaherman `Game design` `ui` · 0/2
 - **DB-89** Nova animação de ultimate — @diegosanches-art `Art` · 0/6
   - **DB-90** Animação do raio de fundo · Fazendo
   - **DB-91** Ilustração do Alberto — @diegosanches-art `Art` · Fazendo
