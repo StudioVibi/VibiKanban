@@ -3,7 +3,7 @@ id: DB-2
 lane: doing
 who: isabellaherman
 tags: Game design, ui
-order: 1.03125
+order: 0
 ---
 
 # Finalizar UI do novo sistema de embaralhamento embaralhamento
