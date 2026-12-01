@@ -71,8 +71,8 @@ _aninhadas no pai: **DB-67** (em DB-62), **DB-70** (em DB-8), **DB-71** (em DB-6
 
 ## Objetivo da sprint · 5
 
-- **DB-2** Finalizar UI do novo sistema de embaralhamento embaralhamento — @isabellaherman `Game design` `ui` · 0/4
 - **DB-96** Leon coworking: tela de deck: UI redesign — @isabellaherman @Leon-nis `Art`
+- **DB-2** Finalizar UI do novo sistema de embaralhamento embaralhamento — @isabellaherman `Game design` `ui` · 0/4
 - **DB-99** Explorar possibilidades de shader de outline — @isabellaherman `Art` `development`
 - **DB-100** Documentar novos items e personagens — @isabellaherman `Pitch` `Game design`
 - **DB-102** DB2 Production att — @Leon-nis · 1/4
