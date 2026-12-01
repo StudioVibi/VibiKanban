@@ -5,7 +5,7 @@
 ```mermaid
 flowchart TD
   brainstorm["Brainstorm · 1"] --> refinamentos["Refinamentos · 0"]
-  refinamentos --> backlog["Backlog · 8"]
+  refinamentos --> backlog["Backlog · 9"]
   backlog --> ready["Objetivo da sprint · 2"]
   ready --> doing["Fazendo · 3"]
   doing --> review["Revisão · 0"]
@@ -24,7 +24,7 @@ flowchart TD
 
 _vazio_
 
-## Backlog · 8
+## Backlog · 9
 
 - **HN-4** Corrigir o problema de multiplos chats — @isabellaherman
 - **HN-5** botão open project in a new tab — @isabellaherman `ui` `bend`
@@ -34,10 +34,12 @@ _vazio_
 - **HN-15** git: Local version history (VIP) — @Ostrowskii
 - **HN-18** Icone para Harness — @diegosanches-art
 - **HN-19** Icone do UniiChat — @diegosanches-art
+_aninhadas no pai: **HN-22** (em HN-20)_
 
 ## Objetivo da sprint · 2
 
-- **HN-20** Encontrar uma forma efetiva do harness criar uma lei — @Leon-nis @Ostrowskii
+- **HN-20** Encontrar uma forma efetiva do harness criar uma lei — @Leon-nis @Ostrowskii · 0/1
+  - **HN-22** Laws: Meeting de Briefing · Backlog
 - **HN-21** UniiBots — @isabellaherman · milestone
 
 ## Fazendo · 3
