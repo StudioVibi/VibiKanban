@@ -6,7 +6,7 @@
 flowchart TD
   brainstorm["Brainstorm · 0"] --> refinamentos["Refinamentos · 2"]
   refinamentos --> backlog["Backlog · 49"]
-  backlog --> ready["Objetivo da sprint · 4"]
+  backlog --> ready["Objetivo da sprint · 5"]
   ready --> doing["Fazendo · 10"]
   doing --> review["Revisão · 5"]
   review --> done["Feito · 23"]
@@ -69,12 +69,13 @@ _vazio_
 - **DB-101** Sistema de inputs — @isabellaherman
 _aninhadas no pai: **DB-67** (em DB-62), **DB-69** (em DB-8), **DB-70** (em DB-8), **DB-71** (em DB-62), **DB-72** (em DB-8), **DB-73** (em DB-8), **DB-76** (em DB-8), **DB-92** (em DB-89), **DB-93** (em DB-89), **DB-94** (em DB-89), **DB-95** (em DB-89)_
 
-## Objetivo da sprint · 4
+## Objetivo da sprint · 5
 
 - **DB-2** Finalizar UI do novo sistema de embaralhamento embaralhamento — @isabellaherman `Game design` `ui` · 0/4
 - **DB-96** Leon coworking: tela de deck: UI redesign — @isabellaherman @Leon-nis `Art`
 - **DB-99** Explorar possibilidades de shader de outline — @isabellaherman `Art` `development`
 - **DB-100** Documentar novos items e personagens — @isabellaherman `Pitch` `Game design`
+- **DB-102** Patch Notes: DB2 att — @Leon-nis
 
 ## Fazendo · 10
 
