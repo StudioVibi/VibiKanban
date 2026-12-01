@@ -38,7 +38,7 @@ _vazio_
 ## Objetivo da sprint · 2
 
 - **HN-20** Encontrar uma forma efetiva do harness criar uma lei — @Leon-nis @Ostrowskii · 1/1
-  - ✓ **HN-22** Laws: Meeting de Briefing · Feito
+  - ✓ **HN-22** Laws: Meeting de Briefing — @Leon-nis @Ostrowskii · Feito
 - **HN-21** UniiBots — @isabellaherman · milestone
 
 ## Fazendo · 3
