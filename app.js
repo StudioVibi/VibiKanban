@@ -23,7 +23,7 @@ const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&l
 let BOARDS = SRC.repo.boards.map((b) => ({ slug: b.slug, board: JSON.parse(b.board), cards: b.cards.map(K.parseCard) }));
 // Os membros IA (boards/members.json): { login: { name, ai, github? } }. Gente não está aqui.
 let MEMBERS = SRC.repo.members ?? {};
-let user = null, live = false, auth = null;
+let user = null, live = false, auth = null, booting = true, boardError = "", gateNote = "";
 // O quadro aberto: o da URL (?quadro=), senão o primeiro por nome. BOARD e cards são os dele.
 // O da URL fica guardado até ele existir: o retrato do build pode não ter um quadro que o servidor tem.
 let want = new URLSearchParams(location.search).get("quadro"), cur = null, BOARD, cards;
@@ -48,8 +48,11 @@ async function api(path, input, again = 0) {
     await wait(800 * (i + 1));
   }
   const j = await r.json().catch(() => ({ error: `Erro ${r.status} no servidor.` }));
-  if (r.status === 401) user = null;   // a sessão caiu: volta pro botão de entrar
-  if (!r.ok) throw new Error(j.error);
+  // Só 401 ou user:null é logout. Falha com sessão válida traz o user e não derruba quem já entrou.
+  if (j.auth) auth = j.auth;
+  if (r.status === 401 || j.user === null) user = null;
+  else if (j.user) user = j.user;
+  if (!r.ok) { const err = new Error(j.error || `Erro ${r.status} no servidor.`); err.status = r.status; err.user = j.user; throw err; }
   return j;
 }
 // auth: "github" no site (login de verdade, grava no GitHub); "local" com o vk serve no computador.
@@ -75,14 +78,15 @@ function act(kind, input, said, keep = false) {
       if (--waiting === 0) { const same = !!snap.boards && files(snap.boards) === files(BOARDS); apply(snap); if (!keep && !same && !typing()) { render(); drawPieces(); } }
       announce(said);
     },
-      (e) => { waiting--; BOARDS = before; select(cur); announce(e.message); render(); drawPieces(); api("/api/board").then((s) => { apply(s); render(); drawPieces(); }).catch(() => {}); });
+      (e) => { waiting--; BOARDS = before; select(cur); announce(e.message); render(); drawPieces(); api("/api/board").then((s) => { apply(s); render(); drawPieces(); }).catch((err) => { console.error(err); if (err.status === 401 || err.user === null) render(); }); });
 }
 
 // ---------- Página ----------
 const app = $("#app");
-// Sem login: só o botão do GitHub no meio da tela. Com login: a barra e o board.
+// Enquanto /api/board não responde, a tela fica em "Carregando…". O botão de entrar só aparece
+// quando a sessão é 401 ou user:null. Com login: a barra e o board.
 app.innerHTML = `
-<div class="page-center" id="gate"><button class="btn btn--filled btn--neutral" data-login><svg class="icon"><use href="#i-user"/></svg>Entrar com GitHub</button></div>
+<div class="page-center" id="gate"><p class="detail">Carregando…</p></div>
 <div class="doc doc--full" id="main" hidden>
   <div id="bar"></div>
   <div class="board" id="board"></div>
@@ -105,11 +109,21 @@ function renderHead() {
   </div><hr class="separator">`;
 }
 app.addEventListener("click", async (e) => {
+  const retry = e.target.closest("[data-retry]");
+  if (retry) { retry.disabled = true; return loadBoard(); }
   const login = e.target.closest("[data-login]"), logout = e.target.closest("[data-logout]");
   if (!login && !logout) return;
-  if (login && auth === "github") return void (location.href = "/api/auth/login");   // o GitHub pede o login e volta
-  if (live) { try { apply(await api(login ? "/api/login" : "/api/logout", {})); } catch (err) { return announce(err.message); } }
-  else return announce("Sem servidor não tem login: rode vk serve.");
+  if (login) {
+    if (login.disabled) return;
+    login.disabled = true;   // o segundo clique não abre outro OAuth (o GitHub guarda no máximo 10 tokens)
+    const host = location.hostname;
+    // Fora do vk serve o botão vai direto pro GitHub, mesmo se /api/board ainda não tiver respondido.
+    if (host !== "localhost" && host !== "127.0.0.1" && host !== "::1") { location.href = "/api/auth/login"; return; }
+    if (auth === "github") { location.href = "/api/auth/login"; return; }
+  }
+  if (live) { try { apply(await api(login ? "/api/login" : "/api/logout", {})); } catch (err) { console.error(err); if (login) login.disabled = false; return announce(err.message); } }
+  else { if (login) login.disabled = false; return announce("Sem servidor não tem login: rode vk serve."); }
+  if (!user) gateNote = "";
   announce(user ? `Conectado como @${user}` : "Desconectado");
   render();
 });
@@ -254,8 +268,15 @@ $("#dock").addEventListener("pick", (e) => {
 });
 
 function render() {
-  $("#gate").hidden = !!user; $("#main").hidden = !user;
-  if (!user) return;
+  if (booting) { $("#gate").hidden = false; $("#main").hidden = true; $("#gate").innerHTML = `<p class="detail">Carregando…</p>`; return; }
+  if (boardError) { $("#gate").hidden = false; $("#main").hidden = true; $("#gate").innerHTML = `<p class="detail">${esc(boardError)}</p><button type="button" class="btn btn--filled btn--neutral" data-retry>Tentar de novo</button>`; return; }
+  if (!user) {
+    const note = gateNote;
+    $("#gate").hidden = false; $("#main").hidden = true;
+    $("#gate").innerHTML = `${note ? `<p class="detail">${esc(note)}</p>` : ""}<button type="button" class="btn btn--filled btn--neutral" data-login><svg class="icon"><use href="#i-user"/></svg>Entrar com GitHub</button>`;
+    return;
+  }
+  $("#gate").hidden = true; $("#main").hidden = false;
   renderHead();
   board.hidden = view !== "board"; $("#workload").hidden = view !== "workload";
   if (view === "board") renderBoard(); else renderWorkload();
@@ -831,4 +852,23 @@ $("#tags-dialog").addEventListener("submit", (e) => {
 });
 
 // Com `vk serve`: os arquivos de agora (e quem está conectado). Sem servidor, o retrato do build.
-api("/api/board").then(apply).catch(() => {}).finally(render);
+let loginErro = new URLSearchParams(location.search).get("login") === "erro";
+if (loginErro) {
+  gateNote = "Não deu para entrar com o GitHub. Tente de novo.";
+  const u = new URL(location.href); u.searchParams.delete("login"); history.replaceState(null, "", u);
+}
+function loadBoard() {
+  booting = true; boardError = "";
+  render();
+  api("/api/board").then((snap) => { apply(snap); if (snap.user) gateNote = ""; }).catch((e) => {
+    console.error(e);
+    if (e.status === 401 || e.user === null) { boardError = ""; if (e.status === 401 && e.message) gateNote = e.message; }
+    else boardError = e.status ? (e.message || "Não deu para carregar o quadro. Tente de novo.") : "Não deu para carregar o quadro. Tente de novo.";
+  }).finally(() => {
+    booting = false;
+    render();
+    if (loginErro && user) announce("Não deu para entrar com o GitHub. Tente de novo.");
+    loginErro = false;
+  });
+}
+loadBoard();
