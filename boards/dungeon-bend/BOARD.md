@@ -8,8 +8,8 @@ flowchart TD
   refinamentos --> backlog["Backlog · 52"]
   backlog --> ready["Objetivo da sprint · 5"]
   ready --> doing["Fazendo · 10"]
-  doing --> review["Revisão · 5"]
-  review --> done["Feito · 25"]
+  doing --> review["Revisão · 4"]
+  review --> done["Feito · 26"]
   review -->|ajustes| doing
   doing:::blue
   review:::yellow
@@ -115,19 +115,19 @@ _aninhadas no pai: **DB-67** (em DB-62), **DB-69** (em DB-8), **DB-70** (em DB-8
 - **DB-75** GDD: Progressao & Balanceamento — @Leon-nis `Pitch` `Production` · 1/1
   - ✓ **DB-107** Docs/RPG:Branch · Feito
 
-## Revisão · 5
+## Revisão · 4
 
 - **DB-12** Ajustes, Otimizacoes e Bugs — @Leon-nis `bug` · 1/1
   - ✓ **DB-33** PR feito · Feito
 - **DB-39** Campo implicito: Fame, para monstros — @Leon-nis `development` · 1/1
   - ✓ **DB-45** Reuniao de apresentacao — @isabellaherman @Leon-nis `Game design` · Feito
-- **DB-42** Revisar branchs do leon — @isabellaherman `Game design` · 2/2
-  - ✓ **DB-43** mobs-v2 https://discord.com/channels/1466162797380505703/1468268698463768762/1573198989065461851 `Game design` · Feito
-  - ✓ **DB-44** graveyard-piles https://discord.com/channels/1466162797380505703/1468268698463768762/1573126130947592212 — @isabellaherman `Game design` · Feito
 _aninhadas no pai: **DB-32** (em DB-29), **DB-37** (em DB-29)_
 
-## Feito · 25
+## Feito · 26
 
+- ✓ **DB-42** Revisar branchs do leon — @isabellaherman `Game design` · 2/2
+  - ✓ **DB-43** mobs-v2 https://discord.com/channels/1466162797380505703/1468268698463768762/1573198989065461851 `Game design` · Feito
+  - ✓ **DB-44** graveyard-piles https://discord.com/channels/1466162797380505703/1468268698463768762/1573126130947592212 — @isabellaherman `Game design` · Feito
 - ✓ **DB-35** Meeting sobre gold e gold drop e seus incentivos. — @Leon-nis `Game design` · 1/1
   - ✓ **DB-53** remover "bad luck" do loot drop · Feito
 - ✓ **DB-61** Define dungeon bend scope — @isabellaherman
@@ -138,4 +138,4 @@ _aninhadas no pai: **DB-32** (em DB-29), **DB-37** (em DB-29)_
 - ✓ **DB-49** Correcao da Scene do drop loot para ficar de acordo com o mimic eliminado — @Leon-nis `bug`
 - ✓ **DB-34** Meeting de Briefing dos 11 items — @Leon-nis @ilymeiib `Game design`
 - ✓ **DB-36** Meeting sobre ultimate e pontos por movimento. — @Leon-nis `Game design`
-_aninhadas no pai: **DB-107** (em DB-75), **DB-106** (em DB-102), **DB-68** (em DB-8), **DB-66** (em DB-62), **DB-65** (em DB-62), **DB-64** (em DB-62), **DB-63** (em DB-62), **DB-59** (em DB-29), **DB-55** (em DB-54), **DB-54** (em DB-38), **DB-43** (em DB-42), **DB-44** (em DB-42), **DB-45** (em DB-39), **DB-33** (em DB-12), **DB-30** (em DB-29)_
+_aninhadas no pai: **DB-107** (em DB-75), **DB-106** (em DB-102), **DB-68** (em DB-8), **DB-66** (em DB-62), **DB-65** (em DB-62), **DB-64** (em DB-62), **DB-63** (em DB-62), **DB-59** (em DB-29), **DB-55** (em DB-54), **DB-54** (em DB-38), **DB-45** (em DB-39), **DB-33** (em DB-12), **DB-30** (em DB-29)_
