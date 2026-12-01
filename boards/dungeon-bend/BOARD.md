@@ -76,7 +76,7 @@ _aninhadas no pai: **DB-67** (em DB-62), **DB-69** (em DB-8), **DB-70** (em DB-8
 - **DB-99** Explorar possibilidades de shader de outline — @isabellaherman `Art` `development`
 - **DB-100** Documentar novos items e personagens — @isabellaherman `Pitch` `Game design`
 - **DB-102** DB2 att — @Leon-nis · 0/2
-  - **DB-103** Formatar um design mais visual — @Leon-nis · Backlog
+  - **DB-103** Formatar um design mais visual (Patch notes) — @Leon-nis · Backlog
   - **DB-104** Decupar o Patch notes de desenvolvimento — @Leon-nis · Backlog
 
 ## Fazendo · 10
