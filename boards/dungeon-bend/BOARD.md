@@ -5,7 +5,7 @@
 ```mermaid
 flowchart TD
   brainstorm["Brainstorm · 0"] --> refinamentos["Refinamentos · 2"]
-  refinamentos --> backlog["Backlog · 52"]
+  refinamentos --> backlog["Backlog · 53"]
   backlog --> ready["Objetivo da sprint · 5"]
   ready --> doing["Fazendo · 10"]
   doing --> review["Revisão · 5"]
@@ -25,7 +25,7 @@ _vazio_
 - **DB-46** bug visual: aviso de att pisca — @Ostrowskii
 - **DB-47** qual booster estamos? — @Ostrowskii
 
-## Backlog · 52
+## Backlog · 53
 
 - **DB-5** Implementar sistema de logue e ganhe — @Ostrowskii @isabellaherman `ui` · 0/7 · espera DB-22
 - **DB-97** Sistema de quest: UI e escopo — @isabellaherman `Game design` `ui`
@@ -67,7 +67,7 @@ _vazio_
   - **DB-88** SFX collected rewards, drop-gold2, weapon broken · Backlog
 - **DB-98** Animação de entrada do Magic Shield — @diegosanches-art `Art`
 - **DB-101** Sistema de inputs — @isabellaherman
-_aninhadas no pai: **DB-67** (em DB-62), **DB-69** (em DB-8), **DB-70** (em DB-8), **DB-71** (em DB-62), **DB-72** (em DB-8), **DB-73** (em DB-8), **DB-76** (em DB-8), **DB-92** (em DB-89), **DB-93** (em DB-89), **DB-94** (em DB-89), **DB-95** (em DB-89), **DB-103** (em DB-102), **DB-104** (em DB-102), **DB-105** (em DB-102)_
+_aninhadas no pai: **DB-67** (em DB-62), **DB-69** (em DB-8), **DB-70** (em DB-8), **DB-71** (em DB-62), **DB-72** (em DB-8), **DB-73** (em DB-8), **DB-76** (em DB-8), **DB-92** (em DB-89), **DB-93** (em DB-89), **DB-94** (em DB-89), **DB-95** (em DB-89), **DB-103** (em DB-102), **DB-104** (em DB-102), **DB-105** (em DB-102), **DB-107** (em DB-75)_
 
 ## Objetivo da sprint · 5
 
@@ -112,7 +112,8 @@ _aninhadas no pai: **DB-67** (em DB-62), **DB-69** (em DB-8), **DB-70** (em DB-8
   - ✓ **DB-66** Deckbuilder gold and hp scales — @Leon-nis `development` · Feito
   - **DB-67** Artifact: Patch notes & PR #138 rework-gold — @Leon-nis `Production` · Backlog
   - **DB-71** Testing: rework-gold — @Leon-nis `Testing` · Backlog
-- **DB-75** GDD: Progressao & Balanceamento — @Leon-nis `Pitch` `Production`
+- **DB-75** GDD: Progressao & Balanceamento — @Leon-nis `Pitch` `Production` · 0/1
+  - **DB-107** Docs/RPG:Branch · Backlog
 
 ## Revisão · 5
 
