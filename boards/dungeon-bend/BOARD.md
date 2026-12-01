@@ -74,7 +74,7 @@ _aninhadas no pai: **DB-67** (em DB-62), **DB-69** (em DB-8), **DB-70** (em DB-8
 - **DB-2** Finalizar UI do novo sistema de embaralhamento embaralhamento — @isabellaherman `Game design` `ui` · 0/4
 - **DB-96** Leon coworking: tela de deck: UI redesign — @isabellaherman @Leon-nis `Art`
 - **DB-99** Explorar possibilidades de shader de outline — @isabellaherman `Art` `development`
-- **DB-100** Documentar novos items e personagens — @isabellaherman `development`
+- **DB-100** Documentar novos items e personagens — @isabellaherman `development` `Pitch`
 
 ## Fazendo · 10
 
