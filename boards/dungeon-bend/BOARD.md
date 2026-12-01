@@ -79,7 +79,7 @@ _aninhadas no pai: **DB-67** (em DB-62), **DB-70** (em DB-8), **DB-71** (em DB-6
   - **DB-103** Formatar um design mais visual (Patch notes) — @Leon-nis · Backlog
   - **DB-104** Decupar o Patch notes de desenvolvimento — @Leon-nis · Backlog
   - **DB-105** Preparar a Branch de release sem a mobv-2 da atual develop — @Leon-nis `development` · Backlog
-  - ✓ **DB-106** Merge 132,133,134 e #136 PR's · Feito
+  - ✓ **DB-106** Merge 132,133,134 e #136 PR's ( · Feito
 
 ## Fazendo · 10
 
