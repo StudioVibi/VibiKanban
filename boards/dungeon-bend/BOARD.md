@@ -78,7 +78,7 @@ _aninhadas no pai: **DB-67** (em DB-62), **DB-69** (em DB-8), **DB-70** (em DB-8
 - **DB-102** DB2 Production att — @Leon-nis · 0/3
   - **DB-103** Formatar um design mais visual (Patch notes) — @Leon-nis · Backlog
   - **DB-104** Decupar o Patch notes de desenvolvimento — @Leon-nis · Backlog
-  - **DB-105** Preparar a Branch de release sem a mobv-2 da atual develop · Backlog
+  - **DB-105** Preparar a Branch de release sem a mobv-2 da atual develop — @Leon-nis · Backlog
 
 ## Fazendo · 10
 
