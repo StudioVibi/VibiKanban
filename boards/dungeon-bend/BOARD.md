@@ -5,11 +5,11 @@
 ```mermaid
 flowchart TD
   brainstorm["Brainstorm · 0"] --> refinamentos["Refinamentos · 2"]
-  refinamentos --> backlog["Backlog · 53"]
+  refinamentos --> backlog["Backlog · 52"]
   backlog --> ready["Objetivo da sprint · 5"]
   ready --> doing["Fazendo · 10"]
   doing --> review["Revisão · 5"]
-  review --> done["Feito · 23"]
+  review --> done["Feito · 24"]
   review -->|ajustes| doing
   doing:::blue
   review:::yellow
@@ -25,7 +25,7 @@ _vazio_
 - **DB-46** bug visual: aviso de att pisca — @Ostrowskii
 - **DB-47** qual booster estamos? — @Ostrowskii
 
-## Backlog · 53
+## Backlog · 52
 
 - **DB-5** Implementar sistema de logue e ganhe — @Ostrowskii @isabellaherman `ui` · 0/7 · espera DB-22
 - **DB-97** Sistema de quest: UI e escopo — @isabellaherman `Game design` `ui`
@@ -67,7 +67,7 @@ _vazio_
   - **DB-88** SFX collected rewards, drop-gold2, weapon broken · Backlog
 - **DB-98** Animação de entrada do Magic Shield — @diegosanches-art `Art`
 - **DB-101** Sistema de inputs — @isabellaherman
-_aninhadas no pai: **DB-67** (em DB-62), **DB-69** (em DB-8), **DB-70** (em DB-8), **DB-71** (em DB-62), **DB-72** (em DB-8), **DB-73** (em DB-8), **DB-76** (em DB-8), **DB-92** (em DB-89), **DB-93** (em DB-89), **DB-94** (em DB-89), **DB-95** (em DB-89), **DB-103** (em DB-102), **DB-104** (em DB-102), **DB-105** (em DB-102), **DB-106** (em DB-102)_
+_aninhadas no pai: **DB-67** (em DB-62), **DB-69** (em DB-8), **DB-70** (em DB-8), **DB-71** (em DB-62), **DB-72** (em DB-8), **DB-73** (em DB-8), **DB-76** (em DB-8), **DB-92** (em DB-89), **DB-93** (em DB-89), **DB-94** (em DB-89), **DB-95** (em DB-89), **DB-103** (em DB-102), **DB-104** (em DB-102), **DB-105** (em DB-102)_
 
 ## Objetivo da sprint · 5
 
@@ -75,11 +75,11 @@ _aninhadas no pai: **DB-67** (em DB-62), **DB-69** (em DB-8), **DB-70** (em DB-8
 - **DB-96** Leon coworking: tela de deck: UI redesign — @isabellaherman @Leon-nis `Art`
 - **DB-99** Explorar possibilidades de shader de outline — @isabellaherman `Art` `development`
 - **DB-100** Documentar novos items e personagens — @isabellaherman `Pitch` `Game design`
-- **DB-102** DB2 Production att — @Leon-nis · 0/4
+- **DB-102** DB2 Production att — @Leon-nis · 1/4
   - **DB-103** Formatar um design mais visual (Patch notes) — @Leon-nis · Backlog
   - **DB-104** Decupar o Patch notes de desenvolvimento — @Leon-nis · Backlog
   - **DB-105** Preparar a Branch de release sem a mobv-2 da atual develop — @Leon-nis `development` · Backlog
-  - **DB-106** Merge 132,133,134 e #136 PR's · Backlog
+  - ✓ **DB-106** Merge 132,133,134 e #136 PR's · Feito
 
 ## Fazendo · 10
 
@@ -125,7 +125,7 @@ _aninhadas no pai: **DB-67** (em DB-62), **DB-69** (em DB-8), **DB-70** (em DB-8
   - ✓ **DB-44** graveyard-piles https://discord.com/channels/1466162797380505703/1468268698463768762/1573126130947592212 — @isabellaherman `Game design` · Feito
 _aninhadas no pai: **DB-32** (em DB-29), **DB-37** (em DB-29)_
 
-## Feito · 23
+## Feito · 24
 
 - ✓ **DB-35** Meeting sobre gold e gold drop e seus incentivos. — @Leon-nis `Game design` · 1/1
   - ✓ **DB-53** remover "bad luck" do loot drop · Feito
@@ -137,4 +137,4 @@ _aninhadas no pai: **DB-32** (em DB-29), **DB-37** (em DB-29)_
 - ✓ **DB-49** Correcao da Scene do drop loot para ficar de acordo com o mimic eliminado — @Leon-nis `bug`
 - ✓ **DB-34** Meeting de Briefing dos 11 items — @Leon-nis @ilymeiib `Game design`
 - ✓ **DB-36** Meeting sobre ultimate e pontos por movimento. — @Leon-nis `Game design`
-_aninhadas no pai: **DB-68** (em DB-8), **DB-66** (em DB-62), **DB-65** (em DB-62), **DB-64** (em DB-62), **DB-63** (em DB-62), **DB-59** (em DB-29), **DB-55** (em DB-54), **DB-54** (em DB-38), **DB-43** (em DB-42), **DB-44** (em DB-42), **DB-45** (em DB-39), **DB-33** (em DB-12), **DB-30** (em DB-29)_
+_aninhadas no pai: **DB-106** (em DB-102), **DB-68** (em DB-8), **DB-66** (em DB-62), **DB-65** (em DB-62), **DB-64** (em DB-62), **DB-63** (em DB-62), **DB-59** (em DB-29), **DB-55** (em DB-54), **DB-54** (em DB-38), **DB-43** (em DB-42), **DB-44** (em DB-42), **DB-45** (em DB-39), **DB-33** (em DB-12), **DB-30** (em DB-29)_
