@@ -5,11 +5,11 @@
 ```mermaid
 flowchart TD
   brainstorm["Brainstorm · 1"] --> refinamentos["Refinamentos · 0"]
-  refinamentos --> backlog["Backlog · 9"]
+  refinamentos --> backlog["Backlog · 8"]
   backlog --> ready["Objetivo da sprint · 2"]
   ready --> doing["Fazendo · 3"]
   doing --> review["Revisão · 0"]
-  review --> done["Feito · 5"]
+  review --> done["Feito · 6"]
   review -->|ajustes| doing
   doing:::blue
   review:::yellow
@@ -24,7 +24,7 @@ flowchart TD
 
 _vazio_
 
-## Backlog · 9
+## Backlog · 8
 
 - **HN-4** Corrigir o problema de multiplos chats — @isabellaherman
 - **HN-5** botão open project in a new tab — @isabellaherman `ui` `bend`
@@ -34,12 +34,11 @@ _vazio_
 - **HN-15** git: Local version history (VIP) — @Ostrowskii
 - **HN-18** Icone para Harness — @diegosanches-art
 - **HN-19** Icone do UniiChat — @diegosanches-art
-_aninhadas no pai: **HN-22** (em HN-20)_
 
 ## Objetivo da sprint · 2
 
-- **HN-20** Encontrar uma forma efetiva do harness criar uma lei — @Leon-nis @Ostrowskii · 0/1
-  - **HN-22** Laws: Meeting de Briefing · Backlog
+- **HN-20** Encontrar uma forma efetiva do harness criar uma lei — @Leon-nis @Ostrowskii · 1/1
+  - ✓ **HN-22** Laws: Meeting de Briefing · Feito
 - **HN-21** UniiBots — @isabellaherman · milestone
 
 ## Fazendo · 3
@@ -52,10 +51,11 @@ _aninhadas no pai: **HN-22** (em HN-20)_
 
 _vazio_
 
-## Feito · 5
+## Feito · 6
 
 - ✓ **HN-17** Primeiras impressoes, feedbacks e anotacoes — @Leon-nis
 - ✓ **HN-16** bugs não urgentes — @Ostrowskii · 2/2
 - ✓ **HN-3** Terminal: como implementar um terminal dentro do harness — @isabellaherman `infra`
 - ✓ **HN-2** Ongoing iteration: estabilizando a v1 do harness — @isabellaherman `bend`
 - ✓ **HN-8** bugfix: a v1 do harness e mandar pra nico — @isabellaherman `bend` `bug`
+_aninhadas no pai: **HN-22** (em HN-20)_
