@@ -6,8 +6,8 @@
 flowchart TD
   brainstorm["Brainstorm · 0"] --> refinamentos["Refinamentos · 2"]
   refinamentos --> backlog["Backlog · 49"]
-  backlog --> ready["Objetivo da sprint · 5"]
-  ready --> doing["Fazendo · 9"]
+  backlog --> ready["Objetivo da sprint · 4"]
+  ready --> doing["Fazendo · 10"]
   doing --> review["Revisão · 4"]
   review --> done["Feito · 30"]
   review -->|ajustes| doing
@@ -69,7 +69,7 @@ _vazio_
 - **DB-101** Sistema de inputs — @isabellaherman
 _aninhadas no pai: **DB-67** (em DB-62), **DB-70** (em DB-8), **DB-71** (em DB-62), **DB-73** (em DB-8), **DB-76** (em DB-8), **DB-93** (em DB-89), **DB-94** (em DB-89), **DB-95** (em DB-89), **DB-103** (em DB-102), **DB-104** (em DB-102), **DB-105** (em DB-102)_
 
-## Objetivo da sprint · 5
+## Objetivo da sprint · 4
 
 - **DB-96** Leon coworking: tela de deck: UI redesign — @isabellaherman @Leon-nis `Art`
 - **DB-99** Explorar possibilidades de shader de outline — @isabellaherman `Art` `development`
@@ -79,9 +79,8 @@ _aninhadas no pai: **DB-67** (em DB-62), **DB-70** (em DB-8), **DB-71** (em DB-6
   - **DB-104** Decupar o Patch notes de desenvolvimento — @Leon-nis · Backlog
   - **DB-105** Preparar a Branch de release sem a mobv-2 da atual develop — @Leon-nis `development` · Backlog
   - ✓ **DB-106** Merge 132,133,134 e #136 PR's (building-4) · Feito
-_aninhadas no pai: **DB-92** (em DB-89)_
 
-## Fazendo · 9
+## Fazendo · 10
 
 - **DB-2** Finalizar UI do novo sistema de embaralhamento embaralhamento — @isabellaherman `Game design` `ui` · 0/2
 - **DB-29** Dungeon Pocket — objetivos macro do port — @mete-marcha `Production` · 4/16 · IA
@@ -108,14 +107,14 @@ _aninhadas no pai: **DB-92** (em DB-89)_
   - **DB-71** Testing: rework-gold — @Leon-nis `Testing` · Backlog
 - **DB-75** GDD: Progressao & Balanceamento — @Leon-nis `Pitch` `Production` · 1/1
   - ✓ **DB-107** Docs/RPG:Branch · Feito
-_aninhadas no pai: **DB-90** (em DB-89)_
+_aninhadas no pai: **DB-92** (em DB-89), **DB-90** (em DB-89)_
 
 ## Revisão · 4
 
 - **DB-89** Nova animação de ultimate — @diegosanches-art `Art` · 0/6
   - **DB-90** Animação do raio de fundo · Fazendo
   - **DB-91** Ilustração do Alberto — @diegosanches-art `Art` · Revisão
-  - **DB-92** Ilustração da Katarina sem arma `Art` · Objetivo da sprint
+  - **DB-92** Ilustração da Katarina sem arma `Art` · Fazendo
   - **DB-93** Ilustração da Katarina com arma `Art` · Backlog
   - **DB-94** Ilustração do Bend Heal `Art` · Backlog
   - **DB-95** Ilustração do Bend Burst `Art` · Backlog
