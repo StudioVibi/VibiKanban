@@ -7,8 +7,8 @@ flowchart TD
   brainstorm["Brainstorm · 0"] --> refinamentos["Refinamentos · 2"]
   refinamentos --> backlog["Backlog · 50"]
   backlog --> ready["Objetivo da sprint · 4"]
-  ready --> doing["Fazendo · 11"]
-  doing --> review["Revisão · 2"]
+  ready --> doing["Fazendo · 10"]
+  doing --> review["Revisão · 3"]
   review --> done["Feito · 30"]
   review -->|ajustes| doing
   doing:::blue
@@ -80,12 +80,12 @@ _aninhadas no pai: **DB-67** (em DB-62), **DB-70** (em DB-8), **DB-71** (em DB-6
   - **DB-105** Preparar a Branch de release sem a mobv-2 da atual develop — @Leon-nis `development` · Backlog
   - ✓ **DB-106** Merge 132,133,134 e #136 PR's (building-4) · Feito
 
-## Fazendo · 11
+## Fazendo · 10
 
 - **DB-2** Finalizar UI do novo sistema de embaralhamento embaralhamento — @isabellaherman `Game design` `ui` · 0/2
 - **DB-89** Nova animação de ultimate — @diegosanches-art `Art` · 0/6
   - **DB-90** Animação do raio de fundo · Fazendo
-  - **DB-91** Ilustração do Alberto — @diegosanches-art `Art` · Fazendo
+  - **DB-91** Ilustração do Alberto — @diegosanches-art `Art` · Revisão
   - **DB-92** Ilustração da Katarina sem arma `Art` · Backlog
   - **DB-93** Ilustração da Katarina com arma `Art` · Backlog
   - **DB-94** Ilustração do Bend Heal `Art` · Backlog
@@ -115,9 +115,9 @@ _aninhadas no pai: **DB-67** (em DB-62), **DB-70** (em DB-8), **DB-71** (em DB-6
 - **DB-75** GDD: Progressao & Balanceamento — @Leon-nis `Pitch` `Production` · 1/1
   - ✓ **DB-107** Docs/RPG:Branch · Feito
 
-## Revisão · 2
+## Revisão · 3
 
-_aninhadas no pai: **DB-32** (em DB-29), **DB-37** (em DB-29)_
+_aninhadas no pai: **DB-32** (em DB-29), **DB-37** (em DB-29), **DB-91** (em DB-89)_
 
 ## Feito · 30
 
