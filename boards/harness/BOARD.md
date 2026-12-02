@@ -7,7 +7,7 @@ flowchart TD
   brainstorm["Brainstorm · 1"] --> refinamentos["Refinamentos · 0"]
   refinamentos --> backlog["Backlog · 8"]
   backlog --> ready["Objetivo da sprint · 1"]
-  ready --> doing["Fazendo · 5"]
+  ready --> doing["Fazendo · 4"]
   doing --> review["Revisão · 0"]
   review --> done["Feito · 6"]
   review -->|ajustes| doing
@@ -39,14 +39,13 @@ _vazio_
 
 - **HN-21** UniiBots — @isabellaherman · milestone
 
-## Fazendo · 5
+## Fazendo · 4
 
 - **HN-9** Objetivo da semana — @isabellaherman
 - **HN-20** Encontrar uma forma efetiva do harness criar uma lei — @Leon-nis @Ostrowskii · 1/1
   - ✓ **HN-22** Laws: Meeting de Briefing — @Leon-nis @Ostrowskii · Feito
 - **HN-12** Concept para personagem HOC — @ilymeiib `art`
 - **HN-14** Idealizar o sistema de artefato — @isabellaherman
-- **HN-23** melhorando laws — @Ostrowskii
 
 ## Revisão · 0
 
