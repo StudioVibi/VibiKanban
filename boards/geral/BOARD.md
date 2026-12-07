@@ -34,7 +34,7 @@ _vazio_
 - **GE-12** Trocar 'early access' por 'protótipo' no demo web play.dungeonbend.com — @isabellaherman · 0/1 · IA
 - **GE-13** Fechar a frase de disclosure de IA do pitch (preencher ferramentas reais) — @isabellaherman · 0/1 · IA
 - **GE-14** Enviar pitch à Akupara, Playstack e Raw Fury — @isabellaherman · 0/2 · IA
-- **GE-15** Abrir o formulário da Hooded Horse; segunda onda Team17 e Coffee Stain — @isabellaherman · 0/1 · IA
+- **GE-15** Abrir o formulário da Hooded Horse; segunda onda Team17 e Coffee Stain — @isabellaherman · 0/2 · IA
 - **GE-16** Confirmar qual é o jogo de pixel (Idle Merchant ou VibiMon?) — @isabellaherman · IA
 - **GE-17** Inscrever o DungeonBend no BIG Festival 2027 (inscrição grátis) — @isabellaherman · IA
 - **GE-18** Confirmar status e sede da Studio Vibi LTDA (editais brasileiros) — @isabellaherman · IA
