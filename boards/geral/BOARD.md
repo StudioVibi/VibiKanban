@@ -5,7 +5,7 @@
 ```mermaid
 flowchart TD
   brainstorm["Brainstorm · 0"] --> refinamentos["Refinamentos · 0"]
-  refinamentos --> backlog["Backlog · 9"]
+  refinamentos --> backlog["Backlog · 10"]
   backlog --> ready["Objetivo da sprint · 1"]
   ready --> doing["Fazendo · 0"]
   doing --> review["Revisão · 0"]
@@ -24,7 +24,7 @@ _vazio_
 
 _vazio_
 
-## Backlog · 9
+## Backlog · 10
 
 - **GE-3** Barra de pesquisa personalizada no Kanban, pra evitar tasks duplicadas — @isabellaherman
 - **GE-4** Subtask: Formato de Link ou Lista — @isabellaherman
@@ -35,6 +35,7 @@ _vazio_
 - **GE-13** Fechar a frase de disclosure de IA do pitch (preencher ferramentas reais) — @isabellaherman · IA
 - **GE-14** Enviar pitch à Akupara, Playstack e Raw Fury — @isabellaherman · IA
 - **GE-15** Abrir o formulário da Hooded Horse; segunda onda Team17 e Coffee Stain — @isabellaherman · IA
+- **GE-16** Confirmar qual é o jogo de pixel (Idle Merchant ou VibiMon?) — @isabellaherman · IA
 
 ## Objetivo da sprint · 1
 
