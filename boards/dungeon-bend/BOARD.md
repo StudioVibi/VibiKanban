@@ -5,8 +5,8 @@
 ```mermaid
 flowchart TD
   brainstorm["Brainstorm · 0"] --> refinamentos["Refinamentos · 2"]
-  refinamentos --> backlog["Backlog · 46"]
-  backlog --> ready["Objetivo da sprint · 6"]
+  refinamentos --> backlog["Backlog · 45"]
+  backlog --> ready["Objetivo da sprint · 7"]
   ready --> doing["Fazendo · 9"]
   doing --> review["Revisão · 4"]
   review --> done["Feito · 32"]
@@ -25,7 +25,7 @@ _vazio_
 - **DB-46** bug visual: aviso de att pisca — @Ostrowskii
 - **DB-47** qual booster estamos? — @Ostrowskii
 
-## Backlog · 46
+## Backlog · 45
 
 - **DB-5** Implementar sistema de logue e ganhe — @Ostrowskii @isabellaherman `ui` · 0/7 · espera DB-22
 - **DB-97** Sistema de quest: UI e escopo — @isabellaherman `Game design` `ui`
@@ -66,9 +66,9 @@ _vazio_
 - **DB-87** 🚒 Socorro tasks — @Leon-nis · 0/1
   - **DB-88** SFX collected rewards, drop-gold2, weapon broken · Backlog
 - **DB-101** Sistema de inputs — @isabellaherman
-_aninhadas no pai: **DB-67** (em DB-62), **DB-70** (em DB-8), **DB-71** (em DB-62), **DB-73** (em DB-8), **DB-76** (em DB-8), **DB-95** (em DB-89), **DB-103** (em DB-102), **DB-104** (em DB-102), **DB-105** (em DB-102)_
+_aninhadas no pai: **DB-67** (em DB-62), **DB-70** (em DB-8), **DB-71** (em DB-62), **DB-73** (em DB-8), **DB-76** (em DB-8), **DB-103** (em DB-102), **DB-104** (em DB-102), **DB-105** (em DB-102)_
 
-## Objetivo da sprint · 6
+## Objetivo da sprint · 7
 
 - **DB-98** Animação de entrada do Magic Shield — @diegosanches-art `Art`
 - **DB-96** Leon coworking: tela de deck: UI redesign — @isabellaherman @Leon-nis `Art`
@@ -79,7 +79,7 @@ _aninhadas no pai: **DB-67** (em DB-62), **DB-70** (em DB-8), **DB-71** (em DB-6
   - **DB-104** Decupar o Patch notes de desenvolvimento — @Leon-nis · Backlog
   - **DB-105** Preparar a Branch de release sem a mobv-2 da atual develop — @Leon-nis `development` · Backlog
   - ✓ **DB-106** Merge 132,133,134 e #136 PR's (building-4) · Feito
-_aninhadas no pai: **DB-93** (em DB-89)_
+_aninhadas no pai: **DB-95** (em DB-89), **DB-93** (em DB-89)_
 
 ## Fazendo · 9
 
@@ -118,7 +118,7 @@ _aninhadas no pai: **DB-90** (em DB-89)_
   - **DB-92** Ilustração da Katarina sem arma `Art` · Feito
   - **DB-93** Ilustração da Katarina com arma `Art` · Objetivo da sprint
   - **DB-94** Ilustração do Bend Heal `Art` · Feito
-  - **DB-95** Ilustração do Bend Burst `Art` · Backlog
+  - **DB-95** Ilustração do Bend Burst `Art` · Objetivo da sprint
 _aninhadas no pai: **DB-32** (em DB-29), **DB-37** (em DB-29)_
 
 ## Feito · 32
