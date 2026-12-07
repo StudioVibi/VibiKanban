@@ -5,7 +5,7 @@
 ```mermaid
 flowchart TD
   brainstorm["Brainstorm · 0"] --> refinamentos["Refinamentos · 0"]
-  refinamentos --> backlog["Backlog · 11"]
+  refinamentos --> backlog["Backlog · 12"]
   backlog --> ready["Objetivo da sprint · 1"]
   ready --> doing["Fazendo · 0"]
   doing --> review["Revisão · 0"]
@@ -24,7 +24,7 @@ _vazio_
 
 _vazio_
 
-## Backlog · 11
+## Backlog · 12
 
 - **GE-3** Barra de pesquisa personalizada no Kanban, pra evitar tasks duplicadas — @isabellaherman
 - **GE-4** Subtask: Formato de Link ou Lista — @isabellaherman
@@ -37,6 +37,7 @@ _vazio_
 - **GE-15** Abrir o formulário da Hooded Horse; segunda onda Team17 e Coffee Stain — @isabellaherman · IA
 - **GE-16** Confirmar qual é o jogo de pixel (Idle Merchant ou VibiMon?) — @isabellaherman · IA
 - **GE-17** Inscrever o DungeonBend no BIG Festival 2027 (inscrição grátis) — @isabellaherman · IA
+- **GE-18** Confirmar status e sede da Studio Vibi LTDA (editais brasileiros) — @isabellaherman · IA
 
 ## Objetivo da sprint · 1
 
