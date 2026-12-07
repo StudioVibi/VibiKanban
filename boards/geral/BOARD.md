@@ -5,7 +5,7 @@
 ```mermaid
 flowchart TD
   brainstorm["Brainstorm · 0"] --> refinamentos["Refinamentos · 0"]
-  refinamentos --> backlog["Backlog · 6"]
+  refinamentos --> backlog["Backlog · 7"]
   backlog --> ready["Objetivo da sprint · 1"]
   ready --> doing["Fazendo · 0"]
   doing --> review["Revisão · 0"]
@@ -24,7 +24,7 @@ _vazio_
 
 _vazio_
 
-## Backlog · 6
+## Backlog · 7
 
 - **GE-3** Barra de pesquisa personalizada no Kanban, pra evitar tasks duplicadas — @isabellaherman
 - **GE-4** Subtask: Formato de Link ou Lista — @isabellaherman
@@ -32,6 +32,7 @@ _vazio_
 - **GE-6** Criar Kanban e organizar estrutura — @isabellaherman
 - **GE-11** Preparar kit de pitch do DungeonBend (deck, trailer, build de PC, orçamento em USD) — @isabellaherman · IA
 - **GE-12** Trocar 'early access' por 'protótipo' no demo web play.dungeonbend.com — @isabellaherman · IA
+- **GE-13** Fechar a frase de disclosure de IA do pitch (preencher ferramentas reais) — @isabellaherman · IA
 
 ## Objetivo da sprint · 1
 
