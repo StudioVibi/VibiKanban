@@ -31,7 +31,7 @@ _vazio_
 - **GE-5** Filtro de Task — @isabellaherman
 - **GE-6** Criar Kanban e organizar estrutura — @isabellaherman
 - **GE-11** Preparar kit de pitch do DungeonBend (deck, trailer, build de PC, orçamento em USD) — @isabellaherman · 0/2 · IA
-- **GE-12** Trocar 'early access' por 'protótipo' no demo web play.dungeonbend.com — @isabellaherman · IA
+- **GE-12** Trocar 'early access' por 'protótipo' no demo web play.dungeonbend.com — @isabellaherman · 0/1 · IA
 - **GE-13** Fechar a frase de disclosure de IA do pitch (preencher ferramentas reais) — @isabellaherman · IA
 - **GE-14** Enviar pitch à Akupara, Playstack e Raw Fury — @isabellaherman · IA
 - **GE-15** Abrir o formulário da Hooded Horse; segunda onda Team17 e Coffee Stain — @isabellaherman · IA
