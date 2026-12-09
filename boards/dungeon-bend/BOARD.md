@@ -6,10 +6,10 @@
 flowchart TD
   brainstorm["Brainstorm · 0"] --> refinamentos["Refinamentos · 2"]
   refinamentos --> backlog["Backlog · 45"]
-  backlog --> ready["Objetivo da sprint · 6"]
+  backlog --> ready["Objetivo da sprint · 5"]
   ready --> doing["Fazendo · 9"]
   doing --> review["Revisão · 4"]
-  review --> done["Feito · 33"]
+  review --> done["Feito · 34"]
   review -->|ajustes| doing
   doing:::blue
   review:::yellow
@@ -68,7 +68,7 @@ _vazio_
 - **DB-101** Sistema de inputs — @isabellaherman
 _aninhadas no pai: **DB-67** (em DB-62), **DB-70** (em DB-8), **DB-71** (em DB-62), **DB-73** (em DB-8), **DB-76** (em DB-8), **DB-103** (em DB-102), **DB-104** (em DB-102), **DB-105** (em DB-102)_
 
-## Objetivo da sprint · 6
+## Objetivo da sprint · 5
 
 - **DB-96** Leon coworking: tela de deck: UI redesign — @isabellaherman @Leon-nis `Art`
 - **DB-99** Explorar possibilidades de shader de outline — @isabellaherman `Art` `development`
@@ -78,7 +78,7 @@ _aninhadas no pai: **DB-67** (em DB-62), **DB-70** (em DB-8), **DB-71** (em DB-6
   - **DB-104** Decupar o Patch notes de desenvolvimento — @Leon-nis · Backlog
   - **DB-105** Preparar a Branch de release sem a mobv-2 da atual develop — @Leon-nis `development` · Backlog
   - ✓ **DB-106** Merge 132,133,134 e #136 PR's (building-4) · Feito
-_aninhadas no pai: **DB-95** (em DB-89), **DB-93** (em DB-89)_
+_aninhadas no pai: **DB-93** (em DB-89)_
 
 ## Fazendo · 9
 
@@ -111,16 +111,16 @@ _aninhadas no pai: **DB-90** (em DB-89)_
 
 ## Revisão · 4
 
-- **DB-89** Nova animação de ultimate — @diegosanches-art `Art` · 2/6
+- **DB-89** Nova animação de ultimate — @diegosanches-art `Art` · 3/6
   - **DB-90** Animação do raio de fundo · Fazendo
   - **DB-91** Ilustração do Alberto — @diegosanches-art `Art` · Revisão
   - **DB-92** Ilustração da Katarina sem arma `Art` · Feito
   - **DB-93** Ilustração da Katarina com arma `Art` · Objetivo da sprint
   - **DB-94** Ilustração do Bend Heal `Art` · Feito
-  - **DB-95** Ilustração do Bend Burst `Art` · Objetivo da sprint
+  - **DB-95** Ilustração do Bend Burst `Art` · Feito
 _aninhadas no pai: **DB-32** (em DB-29), **DB-37** (em DB-29)_
 
-## Feito · 33
+## Feito · 34
 
 - **DB-98** Animação de entrada do Magic Shield — @diegosanches-art `Art`
 - ✓ **DB-12** Ajustes, Otimizacoes e Bugs — @Leon-nis `bug` · 1/1
@@ -140,4 +140,4 @@ _aninhadas no pai: **DB-32** (em DB-29), **DB-37** (em DB-29)_
 - ✓ **DB-49** Correcao da Scene do drop loot para ficar de acordo com o mimic eliminado — @Leon-nis `bug`
 - ✓ **DB-34** Meeting de Briefing dos 11 items — @Leon-nis @ilymeiib `Game design`
 - ✓ **DB-36** Meeting sobre ultimate e pontos por movimento. — @Leon-nis `Game design`
-_aninhadas no pai: **DB-94** (em DB-89), **DB-92** (em DB-89), **DB-72** (em DB-8), **DB-69** (em DB-8), **DB-107** (em DB-75), **DB-106** (em DB-102), **DB-68** (em DB-8), **DB-66** (em DB-62), **DB-65** (em DB-62), **DB-64** (em DB-62), **DB-63** (em DB-62), **DB-59** (em DB-29), **DB-55** (em DB-54), **DB-54** (em DB-38), **DB-30** (em DB-29)_
+_aninhadas no pai: **DB-94** (em DB-89), **DB-95** (em DB-89), **DB-92** (em DB-89), **DB-72** (em DB-8), **DB-69** (em DB-8), **DB-107** (em DB-75), **DB-106** (em DB-102), **DB-68** (em DB-8), **DB-66** (em DB-62), **DB-65** (em DB-62), **DB-64** (em DB-62), **DB-63** (em DB-62), **DB-59** (em DB-29), **DB-55** (em DB-54), **DB-54** (em DB-38), **DB-30** (em DB-29)_
