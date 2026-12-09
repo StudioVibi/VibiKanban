@@ -6,10 +6,10 @@
 flowchart TD
   brainstorm["Brainstorm · 0"] --> refinamentos["Refinamentos · 2"]
   refinamentos --> backlog["Backlog · 45"]
-  backlog --> ready["Objetivo da sprint · 7"]
+  backlog --> ready["Objetivo da sprint · 6"]
   ready --> doing["Fazendo · 9"]
   doing --> review["Revisão · 4"]
-  review --> done["Feito · 32"]
+  review --> done["Feito · 33"]
   review -->|ajustes| doing
   doing:::blue
   review:::yellow
@@ -68,9 +68,8 @@ _vazio_
 - **DB-101** Sistema de inputs — @isabellaherman
 _aninhadas no pai: **DB-67** (em DB-62), **DB-70** (em DB-8), **DB-71** (em DB-62), **DB-73** (em DB-8), **DB-76** (em DB-8), **DB-103** (em DB-102), **DB-104** (em DB-102), **DB-105** (em DB-102)_
 
-## Objetivo da sprint · 7
+## Objetivo da sprint · 6
 
-- **DB-98** Animação de entrada do Magic Shield — @diegosanches-art `Art`
 - **DB-96** Leon coworking: tela de deck: UI redesign — @isabellaherman @Leon-nis `Art`
 - **DB-99** Explorar possibilidades de shader de outline — @isabellaherman `Art` `development`
 - **DB-100** Documentar novos items e personagens — @isabellaherman `Pitch` `Game design`
@@ -121,8 +120,9 @@ _aninhadas no pai: **DB-90** (em DB-89)_
   - **DB-95** Ilustração do Bend Burst `Art` · Objetivo da sprint
 _aninhadas no pai: **DB-32** (em DB-29), **DB-37** (em DB-29)_
 
-## Feito · 32
+## Feito · 33
 
+- **DB-98** Animação de entrada do Magic Shield — @diegosanches-art `Art`
 - ✓ **DB-12** Ajustes, Otimizacoes e Bugs — @Leon-nis `bug` · 1/1
   - ✓ **DB-33** PR feito · Feito
 - ✓ **DB-39** Campo implicito: Fame, para monstros — @Leon-nis `development` · 1/1
